@@ -190,33 +190,14 @@ section img:hover {
           "name": "FREE",
           "price": "0",
           "priceCurrency": "UAH",
-          "description": "2 тести на місяць, базовий аналіз"
+          "description": "Бета-версія: демо-доступ на 1 місяць, базовий аналіз"
         },
         {
           "@type": "Offer",
-          "name": "PRO",
-          "price": "1990",
+          "name": "PRO (бета-версія)",
+          "price": "0",
           "priceCurrency": "UAH",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": "1990",
-            "priceCurrency": "UAH",
-            "unitText": "MONTH"
-          },
-          "description": "50 тестів на місяць, повна аналітика + експорт"
-        },
-        {
-          "@type": "Offer",
-          "name": "ENTERPRISE",
-          "price": "4990",
-          "priceCurrency": "UAH",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": "4990",
-            "priceCurrency": "UAH",
-            "unitText": "MONTH"
-          },
-          "description": "Безлімітні тести, API, командний доступ"
+          "description": "Бета-версія: безкоштовний демо-доступ на 1 місяць"
         },
         {
           "@type": "Offer",
@@ -255,10 +236,10 @@ section img:hover {
         },
         {
           "@type": "Question",
-          "name": "Як оплатити PRO?",
+          "name": "Скільки коштує AI-HRconnect?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Поки що — IBAN/карта вручну. Напишіть нам, ми активуємо PRO на 30 днів."
+            "text": "Поки триває бета-версія, доступ безкоштовний: демо на 1 місяць. Для Enterprise — умови за домовленістю."
           }
         },
         {
@@ -328,7 +309,7 @@ section img:hover {
       <a href="/register.html" class="btn btn-primary btn-lg">Почати безкоштовно →</a>
       <a href="#features" class="btn btn-ghost btn-lg">Як це працює</a>
     </div>
-    <p class="muted mt-4" style="font-size:13px">2 безкоштовні тести на місяць · без картки</p>
+    <p class="muted mt-4" style="font-size:13px">Бета-версія · безкоштовний демо-доступ на 1 місяць · без картки</p>
 
     <div class="hx-mock reveal" aria-hidden="true">
       <div class="hx-float a">⚡ Вердикт за <b style="margin-left:4px">15 хв</b></div>
@@ -465,25 +446,27 @@ section img:hover {
 
 <section id="pricing" style="padding:80px 0">
   <div class="container">
-    <h2 class="text-center reveal">Платіть лише за результат</h2>
+    <div class="text-center"><span class="hx-pill"><i></i>Бета-версія</span></div>
+    <h2 class="text-center reveal" style="margin-top:4px">Поки триває бета — <span class="hx-grad">безкоштовно</span></h2>
+    <p class="text-center muted" style="max-width:640px;margin:10px auto 0">Безкоштовний демо-доступ на 1 місяць. Тарифи з оплатою з'являться після завершення бета-тестування.</p>
     <div class="pricing-grid">
       <div class="card reveal reveal-delay-1">
         <strong style="color:var(--c-muted)">FREE</strong>
         <div style="font-size:38px; font-weight:700; margin:8px 0">0 ₴</div>
-        <p class="muted">2 тести на місяць<br>Базовий аналіз</p>
-        <a href="/register.html" class="btn btn-ghost btn-block mt-4">Замовити</a>
+        <p class="muted">Демо-доступ на 1 місяць<br>Базовий аналіз</p>
+        <a href="/register.html" class="btn btn-ghost btn-block mt-4">Почати</a>
       </div>
       <div class="card" style="border:2px solid var(--c-brand); transform:scale(1.04)">
         <strong style="color:var(--c-brand)">PRO</strong>
-        <div style="font-size:36px; font-weight:700; margin:8px 0">1990 ₴ <span style="font-size:13px; color:var(--c-muted); font-weight:500">/ міс</span></div>
-        <p class="muted">50 тестів<br>Повна аналітика + експорт</p>
-        <a href="/register.html" class="btn btn-primary btn-block mt-4">Замовити</a>
+        <div style="font-size:36px; font-weight:700; margin:8px 0">0 ₴ <span style="font-size:13px; color:var(--c-muted); font-weight:500">· бета-версія</span></div>
+        <p class="muted">Демо-доступ на 1 місяць<br>Повна аналітика + експорт</p>
+        <a href="/register.html" class="btn btn-primary btn-block mt-4">Спробувати</a>
       </div>
       <div class="card">
         <strong style="color:var(--c-accent)">ENTERPRISE</strong>
-        <div style="font-size:36px; font-weight:700; margin:8px 0">4990 ₴ <span style="font-size:13px; color:var(--c-muted); font-weight:500">/ міс</span></div>
+        <div style="font-size:28px; font-weight:700; margin:12px 0 10px">За домовленістю</div>
         <p class="muted">Безлімітно + API<br>Командний доступ</p>
-        <a href="/register.html" class="btn btn-accent btn-block mt-4">Замовити</a>
+        <a href="#" onclick="openQuestionModal();return false" class="btn btn-accent btn-block mt-4">Залишити заявку</a>
       </div>
       <div class="card" style="border:1px dashed var(--c-brand-2); background:var(--c-soft)">
         <strong style="color:var(--c-brand-2)">КОНСУЛЬТАЦІЯ</strong>
@@ -501,7 +484,7 @@ section img:hover {
     <div class="mt-6">
       <details class="card mt-2 reveal"><summary style="cursor:pointer; font-weight:600">Скільки часу займає тест?</summary><p class="muted mt-2">15-20 хвилин адаптивного опитування.</p></details>
       <details class="card mt-2 reveal"><summary style="cursor:pointer; font-weight:600">Чи кандидат бачить мої результати?</summary><p class="muted mt-2">Ні. Результат бачите тільки ви у своєму кабінеті.</p></details>
-      <details class="card mt-2 reveal"><summary style="cursor:pointer; font-weight:600">Як оплатити PRO?</summary><p class="muted mt-2">Поки що — IBAN/карта вручну. Напишіть нам, ми активуємо PRO на 30 днів.</p></details>
+      <details class="card mt-2 reveal"><summary style="cursor:pointer; font-weight:600">Скільки коштує?</summary><p class="muted mt-2">Поки триває бета-версія, доступ безкоштовний: демо на 1 місяць. Для Enterprise — умови за домовленістю.</p></details>
       <details class="card mt-2 reveal"><summary style="cursor:pointer; font-weight:600">Чи зберігаєте ви персональні дані?</summary><p class="muted mt-2">Так, у захищеній БД. Кожен користувач бачить лише свої дані (Row Level Security на рівні Postgres).</p></details>
       <details class="card mt-2 reveal"><summary style="cursor:pointer; font-weight:600">На якій методології ґрунтується AI-аналіз?</summary><p class="muted mt-2">Внутрішня методологія AI-HRconnect — поєднання класичних HR-практик і AI-моделей для оцінки продуктивності, особистості і здатності виконувати завдання.</p></details>
     </div>
@@ -510,7 +493,7 @@ section img:hover {
 
 <section style="padding:60px 0; text-align:center; background:var(--c-brand); color:white">
   <div class="container">
-    <h2 style="color:white">Почніть з 2 безкоштовних тестів</h2>
+    <h2 style="color:white">Безкоштовний демо-доступ на місяць</h2>
     <p style="color:#cfd9e3">Без картки, реєстрація 30 секунд</p>
     <a href="/register.html" class="btn btn-accent btn-lg mt-4">Створити акаунт →</a>
   </div>
