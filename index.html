@@ -17,7 +17,7 @@
 .footer-grid a:hover { color: white; }
 .footer-grid .contact-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 14px; }
 .footer-grid .contact-row .icon { width: 18px; opacity: 0.6; }
-.footer-bottom { border-top: 1px solid #1a324a; padding: 18px 0; text-align: center; color: #6b8197; font-size: 12px; }
+.footer-bottom { border-top: 1px solid #16213a; padding: 18px 0; text-align: center; color: #6b8197; font-size: 12px; }
 @media (max-width: 900px) {
   .hero-img-grid, .footer-grid { grid-template-columns: 1fr; }
   .hero-img-grid .big { grid-row: auto; min-height: 220px; }
@@ -84,7 +84,7 @@ details.card,
   box-shadow: 0 12px 36px rgba(15,30,50,0.14);
 }
 .test-card:hover { /* already had hover; add stronger glow */
-  box-shadow: 0 16px 40px rgba(31,78,120,0.18);
+  box-shadow: 0 16px 40px rgba(8,145,178,0.18);
   transform: translateY(-5px);
 }
 details.card { cursor: pointer; }
@@ -286,7 +286,7 @@ section img:hover {
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#1f4e78">
+<meta name="theme-color" content="#0891b2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI-HRconnect">
 <meta property="og:image" content="https://hrconnect-website.vercel.app/og-image.png">
@@ -316,9 +316,10 @@ section img:hover {
   </div>
 </nav>
 
-<section style="padding:80px 0 40px; background:linear-gradient(180deg, #f8fafc 0%, #fff 100%)">
+<section class="hx-hero" style="padding:96px 0 48px">
   <div class="container" style="text-align:center">
-    <h1 style="max-width:760px; margin:0 auto 16px">Найм без втрачених годин на нерезультативних кандидатів</h1>
+    <div class="hx-pill"><i></i>AI-платформа найму · від PRO AI</div>
+    <h1 style="max-width:880px; margin:0 auto 18px; font-size:clamp(30px,5vw,56px)">Найм <span class="hx-grad">без втрачених годин</span> на нерезультативних кандидатів</h1>
     <p style="font-size:18px; color:var(--c-muted); max-width:680px; margin:0 auto 32px">
       Відправляєте кандидату посилання — він проходить AI-тест на продуктивність — ви отримуєте вердикт у кабінеті. 15 хвилин замість тижня співбесід.
     </p>
@@ -502,7 +503,7 @@ section img:hover {
   </div>
 </section>
 
-<footer style="background:#0f1f2e; color:#cfd9e3">
+<footer style="background:#0b1220; color:#cfd9e3">
   <div class="container footer-grid">
     <div>
       <div id="footerLogo" style="display:flex; align-items:center; gap:10px; margin-bottom:14px; color:white; font-weight:700; font-size:18px"></div>
@@ -546,7 +547,7 @@ document.getElementById('footerLogo').innerHTML = brandHTML;
 <script>
 const TEST_DETAILS = {
   productivity: {
-    icon: "📋", color: "#1f4e78",
+    icon: "📋", color: "#0891b2",
     title: "Тест на продуктивність",
     meta: "15-20 хвилин · 13 відкритих питань + 20 так/ні тверджень",
     sections: [

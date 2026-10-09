@@ -1,7 +1,7 @@
 // 360° Evaluation — 8 competencies, 3 statements each, Likert 1-5
 window.EVAL360_COMPETENCIES = {
-  leadership:    { name: "Лідерство",                  short: "напрямок, делегування, відповідальність", color: "#1f4e78", icon: "🎯" },
-  communication: { name: "Комунікація",                short: "ясність, слухання, інформування",         color: "#2e7d8f", icon: "💬" },
+  leadership:    { name: "Лідерство",                  short: "напрямок, делегування, відповідальність", color: "#0891b2", icon: "🎯" },
+  communication: { name: "Комунікація",                short: "ясність, слухання, інформування",         color: "#6366f1", icon: "💬" },
   teamwork:      { name: "Командна робота",            short: "підтримка, конфлікти, спільний успіх",    color: "#0ea5e9", icon: "🤝" },
   decisions:     { name: "Прийняття рішень",           short: "обґрунтованість, відповідальність, гнучкість", color: "#8b5cf6", icon: "⚖️" },
   adaptability:  { name: "Адаптивність",               short: "реакція на зміни, нові інструменти, можливості", color: "#10b981", icon: "🔄" },

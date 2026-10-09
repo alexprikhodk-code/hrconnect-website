@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#1f4e78">
+<meta name="theme-color" content="#0891b2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI-HRconnect">
 <meta property="og:image" content="https://hrconnect-website.vercel.app/og-image.png">
@@ -108,8 +108,8 @@ function renderPicker() {
   if (!wrap) return;
   wrap.innerHTML = PICKER_TESTS.map((t, i) => {
     const on = pickerState[t.id] !== false;
-    return `<div data-id="${t.id}" class="pick-row" style="display:flex; align-items:center; gap:10px; padding:8px 12px; border:1px solid ${on ? '#1f4e78' : '#e4e8ee'}; background:${on ? '#eff6fb' : 'white'}; border-radius:8px; cursor:pointer; font-size:14px; user-select:none; transition:all .15s">
-      <span style="color:${on ? '#1f4e78' : '#94a3b8'}; font-weight:700; min-width:24px">${i + 1})</span>
+    return `<div data-id="${t.id}" class="pick-row" style="display:flex; align-items:center; gap:10px; padding:8px 12px; border:1px solid ${on ? '#0891b2' : '#e4e8ee'}; background:${on ? '#eff6fb' : 'white'}; border-radius:8px; cursor:pointer; font-size:14px; user-select:none; transition:all .15s">
+      <span style="color:${on ? '#0891b2' : '#94a3b8'}; font-weight:700; min-width:24px">${i + 1})</span>
       <span style="display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:4px; border:2px solid ${on ? '#16a34a' : '#cbd5e1'}; background:${on ? '#16a34a' : 'white'}; color:white; font-size:13px; font-weight:900; flex-shrink:0">${on ? '✓' : ''}</span>
       <span style="font-size:18px; line-height:1">${t.ic}</span>
       <span style="color:#0f172a">${t.name}</span>

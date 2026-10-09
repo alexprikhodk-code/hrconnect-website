@@ -11,7 +11,7 @@
 .dash-toolbar input { padding: 8px 12px; border: 1px solid var(--c-line); border-radius: 8px; font-size: 14px; min-width: 320px; }
 .btn-compare { background: var(--c-brand); color: white; padding: 9px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; border: none; font-size: 14px; opacity: 0.4; pointer-events: none; transition: all .2s; }
 .btn-compare.active { opacity: 1; pointer-events: auto; }
-.btn-compare.active:hover { background: #173d5e; }
+.btn-compare.active:hover { background: #0e7490; }
 
 .card-table { padding: 0; overflow: hidden; overflow-x: auto; }
 .dash-table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -45,7 +45,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#1f4e78">
+<meta name="theme-color" content="#0891b2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI-HRconnect">
 <meta property="og:image" content="https://hrconnect-website.vercel.app/og-image.png">
@@ -346,7 +346,7 @@ function render() {
       <td>${discCell(c)}</td>
       <td>${bfCell(c)}</td>
       <td style="color:var(--c-muted); font-size:12px; white-space:nowrap">${created}</td>
-      <td><a href="/app/report.html?id=${c.id}" onclick="event.stopPropagation()" target="_blank" title="Завантажити PDF-звіт" style="display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:8px; background:linear-gradient(135deg, #1f4e78 0%, #2e7d8f 100%); color:white; text-decoration:none; font-size:14px; transition:all .15s" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">📄</a></td>
+      <td><a href="/app/report.html?id=${c.id}" onclick="event.stopPropagation()" target="_blank" title="Завантажити PDF-звіт" style="display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:8px; background:linear-gradient(135deg, #0891b2 0%, #6366f1 100%); color:white; text-decoration:none; font-size:14px; transition:all .15s" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">📄</a></td>
     </tr>`;
   }).join('');
 

@@ -53,10 +53,12 @@ async function getMySubscription() {
 
 // Brand logo SVG inline (reusable)
 function brandLogoSvg(size = 36) {
+  const id = "hrg" + Math.random().toString(36).slice(2, 7);
   return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-    <rect width="64" height="64" rx="14" fill="#1f4e78"/>
-    <text x="32" y="29" font-family="Arial, sans-serif" font-weight="800" font-size="22" fill="white" text-anchor="middle" letter-spacing="-1">HR</text>
-    <circle cx="32" cy="42" r="3" fill="#2e7d8f"/>
-    <text x="32" y="56" font-family="Arial, sans-serif" font-weight="500" font-size="9" fill="#a3c4dc" text-anchor="middle" letter-spacing="2">CONNECT</text>
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs>
+    <rect width="64" height="64" rx="18" fill="url(#${id})"/>
+    <text x="32" y="30" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="22" fill="white" text-anchor="middle" letter-spacing="-1">HR</text>
+    <circle cx="32" cy="42" r="3.2" fill="white" opacity=".9"/>
+    <text x="32" y="56" font-family="Manrope, Arial, sans-serif" font-weight="700" font-size="8.5" fill="#ecfeff" text-anchor="middle" letter-spacing="2">CONNECT</text>
   </svg>`;
 }
