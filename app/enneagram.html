@@ -2,6 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("hrc_theme");if(t==="dark"||t==="aurora"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Еннеаграма — AI-HRconnect</title>
 <link rel="stylesheet" href="/assets/css/main.css">
@@ -11,13 +12,13 @@
 .title-block h1 { font-size: 26px; margin: 6px 0 4px; }
 .title-block .meta { color: var(--c-muted); font-size: 13px; }
 
-.enn-grid { display: grid; grid-template-columns: 260px 1fr 1fr; gap: 22px; background: white; border-radius: 16px; padding: 28px; box-shadow: var(--shadow-sm); margin-bottom: 18px; }
+.enn-grid { display: grid; grid-template-columns: 260px 1fr 1fr; gap: 22px; background: var(--c-card); border-radius: 16px; padding: 28px; box-shadow: var(--shadow-sm); margin-bottom: 18px; }
 .dominant-card { text-align: center; }
 .dom-circle { width: 130px; height: 130px; border-radius: 50%; margin: 0 auto 14px; display: flex; align-items: center; justify-content: center; color: white; font-size: 56px; font-weight: 800; box-shadow: 0 8px 32px rgba(0,0,0,0.12); }
 .dom-tag { color: var(--c-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
 .dom-name { font-size: 22px; font-weight: 700; margin: 4px 0 8px; }
 .dom-pct { display: inline-block; background: var(--c-yellow); color: var(--c-yellow-ink); font-weight: 700; font-size: 13px; padding: 4px 12px; border-radius: 999px; }
-.dom-desc { margin-top: 18px; font-size: 13px; color: #475569; line-height: 1.5; }
+.dom-desc { margin-top: 18px; font-size: 13px; color: var(--c-ink-2); line-height: 1.5; }
 .dom-cand { margin-top: 12px; color: var(--c-muted); font-size: 12px; }
 
 .types-list h3 { font-size: 14px; margin: 0 0 14px; font-weight: 600; }
@@ -33,12 +34,12 @@
 .radar-label { font-size: 10.5px; fill: #475569; }
 .radar-label-num { font-weight: 700; fill: #0f172a; }
 
-.summary-card { background: white; border-radius: 16px; padding: 24px 28px; box-shadow: var(--shadow-sm); position: relative; }
+.summary-card { background: var(--c-card); border-radius: 16px; padding: 24px 28px; box-shadow: var(--shadow-sm); position: relative; }
 .summary-card h3 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
 .summary-card h3 .spark { color: var(--c-accent); }
-.summary-text { font-size: 14px; line-height: 1.65; color: #334155; }
+.summary-text { font-size: 14px; line-height: 1.65; color: var(--c-ink-2); }
 
-.empty-state { background: white; border-radius: 14px; padding: 60px 28px; text-align: center; color: var(--c-muted); box-shadow: var(--shadow-sm); }
+.empty-state { background: var(--c-card); border-radius: 14px; padding: 60px 28px; text-align: center; color: var(--c-muted); box-shadow: var(--shadow-sm); }
 
 @media (max-width: 1000px) {
   .enn-grid { grid-template-columns: 1fr; }

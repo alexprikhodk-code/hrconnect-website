@@ -2,22 +2,23 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("hrc_theme");if(t==="dark"||t==="aurora"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Тестування — AI-HRconnect</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="/assets/css/main.css">
 <style>
-body { background: #f5f7fa; }
+body { background: var(--c-soft); }
 .hub-shell { max-width: 880px; margin: 0 auto; padding: 24px 20px 60px; }
-.hub-head { background: white; border-radius: 14px; padding: 22px 26px; margin-bottom: 18px; box-shadow: var(--shadow-sm); display: flex; align-items: center; justify-content: space-between; }
+.hub-head { background: var(--c-card); border-radius: 14px; padding: 22px 26px; margin-bottom: 18px; box-shadow: var(--shadow-sm); display: flex; align-items: center; justify-content: space-between; }
 .hub-head .logo-line { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 17px; }
 .progress-wrap { background: #e2e8f0; height: 8px; border-radius: 999px; overflow: hidden; margin-top: 10px; width: 220px; }
 .progress-bar { background: linear-gradient(90deg, var(--c-brand) 0%, var(--c-brand-2) 100%); height: 100%; width: 0%; transition: width .4s ease; }
-.screen { background: white; border-radius: 14px; padding: 32px 28px; box-shadow: var(--shadow-sm); margin-bottom: 16px; }
+.screen { background: var(--c-card); border-radius: 14px; padding: 32px 28px; box-shadow: var(--shadow-sm); margin-bottom: 16px; }
 .screen h1 { font-size: 26px; margin: 0 0 12px; }
 .screen h2 { font-size: 19px; margin: 0 0 16px; }
 .welcome-icon { font-size: 56px; margin-bottom: 14px; text-align: center; }
-.welcome-meta { background: #f8fafc; border-radius: 10px; padding: 14px 18px; margin: 18px 0; font-size: 14px; }
+.welcome-meta { background: var(--c-soft); border-radius: 10px; padding: 14px 18px; margin: 18px 0; font-size: 14px; }
 .welcome-meta strong { color: var(--c-brand); }
 .finish-icon { font-size: 72px; text-align: center; margin-bottom: 18px; }
 .loader { text-align: center; padding: 60px 0; color: var(--c-muted); }
@@ -25,7 +26,7 @@ body { background: #f5f7fa; }
 /* Test cards grid */
 .tests-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 6px; }
 @media (max-width: 700px) { .tests-list { grid-template-columns: 1fr; } }
-.test-card { background: white; border: 1px solid var(--c-line); border-radius: 14px; padding: 18px 20px; transition: all .2s; display: flex; flex-direction: column; gap: 10px; }
+.test-card { background: var(--c-card); border: 1px solid var(--c-line); border-radius: 14px; padding: 18px 20px; transition: all .2s; display: flex; flex-direction: column; gap: 10px; }
 .test-card:hover { border-color: var(--c-brand); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(8,145,178,.08); }
 .test-card.done { background: #f0fdf4; border-color: #86efac; }
 .test-card.done:hover { transform: none; }
@@ -33,7 +34,7 @@ body { background: #f5f7fa; }
 .test-card .tc-ic { font-size: 28px; line-height: 1; }
 .test-card .tc-name { font-weight: 700; font-size: 15px; color: var(--c-ink); flex: 1; }
 .test-card .tc-status { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
-.test-card .tc-status.pending { background: #f1f5f9; color: #64748b; }
+.test-card .tc-status.pending { background: var(--c-soft); color: var(--c-muted); }
 .test-card .tc-status.done { background: #dcfce7; color: #166534; }
 .test-card .tc-desc { color: var(--c-muted); font-size: 12.5px; line-height: 1.5; min-height: 38px; }
 .test-card .tc-meta { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 8px; }
@@ -43,7 +44,7 @@ body { background: #f5f7fa; }
 .test-card .tc-btn.done { background: #dcfce7; color: #166534; cursor: default; }
 
 .stats-bar { display: flex; gap: 10px; margin-bottom: 18px; }
-.stat-pill { flex: 1; background: white; border-radius: 10px; padding: 14px; text-align: center; box-shadow: var(--shadow-sm); }
+.stat-pill { flex: 1; background: var(--c-card); border-radius: 10px; padding: 14px; text-align: center; box-shadow: var(--shadow-sm); }
 .stat-pill .n { font-size: 22px; font-weight: 800; color: var(--c-brand); }
 .stat-pill .l { font-size: 11px; color: var(--c-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
 </style>
@@ -69,7 +70,7 @@ body { background: #f5f7fa; }
   <div id="welcomeScreen" class="screen" style="display:none">
     <div class="welcome-icon">👋</div>
     <h1 style="text-align:center">Вітаємо, <span id="candidateName"></span>!</h1>
-    <p style="text-align:center; color:#334155">Вас запросили пройти онлайн-тестування на платформі AI-HRconnect.</p>
+    <p style="text-align:center; color:var(--c-ink-2)">Вас запросили пройти онлайн-тестування на платформі AI-HRconnect.</p>
     <div class="welcome-meta">
       <div>📋 <strong>Вакансія:</strong> <span id="welcomePosition">—</span></div>
       <div style="margin-top: 6px">📦 <strong>Призначено тестів:</strong> <span id="welcomeCount">—</span></div>

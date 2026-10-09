@@ -2,6 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("hrc_theme");if(t==="dark"||t==="aurora"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DISC — AI-HRconnect</title>
 <link rel="stylesheet" href="/assets/css/main.css">
@@ -11,7 +12,7 @@
 .title-block h1 { font-size: 26px; margin: 6px 0 4px; }
 .title-block .meta { color: var(--c-muted); font-size: 13px; }
 
-.disc-grid { display: grid; grid-template-columns: 280px 1fr 1fr; gap: 24px; background: white; border-radius: 16px; padding: 28px; box-shadow: var(--shadow-sm); margin-bottom: 18px; }
+.disc-grid { display: grid; grid-template-columns: 280px 1fr 1fr; gap: 24px; background: var(--c-card); border-radius: 16px; padding: 28px; box-shadow: var(--shadow-sm); margin-bottom: 18px; }
 .dom-card { text-align: center; }
 .dom-letter { width: 150px; height: 150px; border-radius: 30px; margin: 0 auto 14px; display: flex; align-items: center; justify-content: center; color: white; font-size: 84px; font-weight: 900; line-height: 1; box-shadow: 0 12px 36px rgba(0,0,0,0.15); position: relative; }
 .dom-letter .sub-letter { position: absolute; bottom: 12px; right: 14px; font-size: 32px; opacity: 0.7; }
@@ -19,7 +20,7 @@
 .dom-name { font-size: 22px; font-weight: 700; margin: 4px 0 4px; }
 .dom-ua { color: var(--c-muted); font-size: 14px; margin-bottom: 10px; }
 .dom-pct { display: inline-block; font-weight: 700; font-size: 13px; padding: 4px 12px; border-radius: 999px; }
-.dom-desc { margin-top: 18px; font-size: 13px; color: #475569; line-height: 1.5; }
+.dom-desc { margin-top: 18px; font-size: 13px; color: var(--c-ink-2); line-height: 1.5; }
 
 .styles-list h3 { font-size: 14px; margin: 0 0 14px; font-weight: 600; }
 .style-row { display: grid; grid-template-columns: 42px 1fr 80px 50px; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--c-line); }
@@ -34,12 +35,12 @@
 .quadrant-block { display: flex; align-items: center; justify-content: center; padding: 10px 0; }
 .quadrant-svg { max-width: 100%; height: auto; }
 
-.summary-card { background: white; border-radius: 16px; padding: 24px 28px; box-shadow: var(--shadow-sm); }
+.summary-card { background: var(--c-card); border-radius: 16px; padding: 24px 28px; box-shadow: var(--shadow-sm); }
 .summary-card h3 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
 .summary-card h3 .spark { color: var(--c-accent); }
-.summary-text { font-size: 14px; line-height: 1.65; color: #334155; }
+.summary-text { font-size: 14px; line-height: 1.65; color: var(--c-ink-2); }
 
-.empty-state { background: white; border-radius: 14px; padding: 60px 28px; text-align: center; color: var(--c-muted); box-shadow: var(--shadow-sm); }
+.empty-state { background: var(--c-card); border-radius: 14px; padding: 60px 28px; text-align: center; color: var(--c-muted); box-shadow: var(--shadow-sm); }
 
 @media (max-width: 1000px) { .disc-grid { grid-template-columns: 1fr; } }
 </style>

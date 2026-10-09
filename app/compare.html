@@ -2,6 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("hrc_theme");if(t==="dark"||t==="aurora"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Порівняння кандидатів — AI-HRconnect</title>
 <link rel="stylesheet" href="/assets/css/main.css">
@@ -11,15 +12,15 @@
 .title-block .meta { color: var(--c-muted); font-size: 13px; }
 .head-row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; }
 
-.compare-wrap { background: white; border-radius: 16px; box-shadow: var(--shadow-sm); overflow: hidden; overflow-x: auto; }
+.compare-wrap { background: var(--c-card); border-radius: 16px; box-shadow: var(--shadow-sm); overflow: hidden; overflow-x: auto; }
 .compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .compare-table th, .compare-table td { padding: 14px 16px; text-align: left; vertical-align: middle; }
 .compare-table thead th { background: linear-gradient(135deg, #0891b2 0%, #6366f1 100%); color: white; font-weight: 700; font-size: 13px; }
 .compare-table thead th.sticky-col { background: #0e7490; }
-.compare-table .group-row td { background: #f8fafc; color: var(--c-brand); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; border-top: 2px solid var(--c-line); padding: 10px 16px; }
-.compare-table tbody td { border-bottom: 1px solid #f1f5f9; }
+.compare-table .group-row td { background: var(--c-soft); color: var(--c-brand); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; border-top: 2px solid var(--c-line); padding: 10px 16px; }
+.compare-table tbody td { border-bottom: 1px solid var(--c-line); }
 .compare-table tbody tr:last-child td { border-bottom: none; }
-.compare-table .sticky-col { position: sticky; left: 0; background: white; z-index: 2; font-weight: 600; color: var(--c-muted); min-width: 200px; border-right: 2px solid var(--c-line); }
+.compare-table .sticky-col { position: sticky; left: 0; background: var(--c-card); z-index: 2; font-weight: 600; color: var(--c-muted); min-width: 200px; border-right: 2px solid var(--c-line); }
 .compare-table .candidate-header { font-size: 15px; padding: 16px; min-width: 200px; }
 .compare-table .candidate-header .name { font-weight: 700; font-size: 16px; color: white; }
 .compare-table .candidate-header .sub { font-size: 12px; opacity: 0.85; font-weight: 400; }
@@ -35,7 +36,7 @@
 .pill.red { background: #fee2e2; color: #b91c1c; }
 .pill.amber { background: #fef3c7; color: #b45309; }
 
-.empty-state { background: white; border-radius: 14px; padding: 60px 28px; text-align: center; color: var(--c-muted); box-shadow: var(--shadow-sm); }
+.empty-state { background: var(--c-card); border-radius: 14px; padding: 60px 28px; text-align: center; color: var(--c-muted); box-shadow: var(--shadow-sm); }
 
 .summary-row td { background: #fef3c7; }
 .summary-row .recommended { color: #166534; font-weight: 700; }

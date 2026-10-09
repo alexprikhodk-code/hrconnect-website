@@ -2,6 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("hrc_theme");if(t==="dark"||t==="aurora"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Big Five — AI-HRconnect</title>
 <link rel="stylesheet" href="/assets/css/main.css">
@@ -11,14 +12,14 @@
 .title-block h1 { font-size: 26px; margin: 6px 0 4px; }
 .title-block .meta { color: var(--c-muted); font-size: 13px; }
 
-.bf-grid { display: grid; grid-template-columns: 260px 1fr 1fr; gap: 24px; background: white; border-radius: 16px; padding: 28px; box-shadow: var(--shadow-sm); margin-bottom: 18px; }
+.bf-grid { display: grid; grid-template-columns: 260px 1fr 1fr; gap: 24px; background: var(--c-card); border-radius: 16px; padding: 28px; box-shadow: var(--shadow-sm); margin-bottom: 18px; }
 .dom-card { text-align: center; }
 .dom-letter { width: 130px; height: 130px; border-radius: 24px; margin: 0 auto 14px; display: flex; align-items: center; justify-content: center; color: white; font-size: 60px; font-weight: 900; line-height: 1; box-shadow: 0 10px 32px rgba(0,0,0,0.14); }
 .dom-tag { color: var(--c-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
 .dom-name { font-size: 18px; font-weight: 700; margin: 4px 0 4px; }
 .dom-ua { color: var(--c-muted); font-size: 14px; margin-bottom: 10px; }
 .dom-pct { display: inline-block; font-weight: 700; font-size: 13px; padding: 4px 12px; border-radius: 999px; }
-.dom-desc { margin-top: 18px; font-size: 13px; color: #475569; line-height: 1.5; }
+.dom-desc { margin-top: 18px; font-size: 13px; color: var(--c-ink-2); line-height: 1.5; }
 
 .dims-list h3 { font-size: 14px; margin: 0 0 14px; font-weight: 600; }
 .dim-row { padding: 12px 0; border-bottom: 1px solid var(--c-line); }
@@ -30,7 +31,7 @@
 .dim-bar { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
 .dim-bar-fill { height: 100%; border-radius: 999px; transition: width .5s; }
 .dim-pct { text-align: right; font-weight: 700; font-size: 14px; }
-.dim-conclusion { font-size: 12.5px; color: #475569; line-height: 1.5; margin-top: 8px; padding: 8px 12px; background: #f8fafc; border-left: 3px solid var(--c-brand-2); border-radius: 6px; }
+.dim-conclusion { font-size: 12.5px; color: var(--c-ink-2); line-height: 1.5; margin-top: 8px; padding: 8px 12px; background: var(--c-soft); border-left: 3px solid var(--c-brand-2); border-radius: 6px; }
 .level-tag { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 700; margin-bottom: 6px; }
 .level-tag.low { background: #fee2e2; color: #b91c1c; }
 .level-tag.mid { background: #fef3c7; color: #b45309; }
@@ -41,12 +42,12 @@
 .radar-label { font-size: 11px; fill: #475569; font-weight: 600; }
 .radar-label-ua { font-size: 9.5px; fill: #94a3b8; }
 
-.summary-card { background: white; border-radius: 16px; padding: 24px 28px; box-shadow: var(--shadow-sm); }
+.summary-card { background: var(--c-card); border-radius: 16px; padding: 24px 28px; box-shadow: var(--shadow-sm); }
 .summary-card h3 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
 .summary-card h3 .spark { color: var(--c-accent); }
-.summary-text { font-size: 14px; line-height: 1.65; color: #334155; }
+.summary-text { font-size: 14px; line-height: 1.65; color: var(--c-ink-2); }
 
-.empty-state { background: white; border-radius: 14px; padding: 60px 28px; text-align: center; color: var(--c-muted); box-shadow: var(--shadow-sm); }
+.empty-state { background: var(--c-card); border-radius: 14px; padding: 60px 28px; text-align: center; color: var(--c-muted); box-shadow: var(--shadow-sm); }
 
 @media (max-width: 1000px) { .bf-grid { grid-template-columns: 1fr; } }
 </style>

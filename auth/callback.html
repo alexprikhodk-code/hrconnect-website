@@ -2,12 +2,13 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("hrc_theme");if(t==="dark"||t==="aurora"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <title>Вхід — AI-HRconnect</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="/assets/css/main.css">
 <style>
 body { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: linear-gradient(135deg, #0891b2 0%, #6366f1 100%); }
-.cb-card { background: white; padding: 40px 48px; border-radius: 16px; box-shadow: 0 8px 40px rgba(0,0,0,.18); text-align: center; max-width: 420px; }
+.cb-card { background: var(--c-card); padding: 40px 48px; border-radius: 16px; box-shadow: 0 8px 40px rgba(0,0,0,.18); text-align: center; max-width: 420px; }
 .spinner { width: 48px; height: 48px; border: 4px solid #e4e8ee; border-top-color: var(--c-brand); border-radius: 50%; animation: spin .8s linear infinite; margin: 0 auto 18px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .cb-card h1 { margin: 0 0 8px; font-size: 22px; color: var(--c-brand); }
