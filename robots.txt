@@ -20,4 +20,4 @@ Disallow: /*.ps1
 Disallow: /vercel.json
 
 # Sitemap location
-Sitemap: https://hrconnect-website.vercel.app/sitemap.xml
+Sitemap: https://hrconnect.proai.com.ua/sitemap.xml

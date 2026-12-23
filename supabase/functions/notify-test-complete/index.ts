@@ -78,7 +78,7 @@ serve(async (req: Request) => {
       });
     }
 
-    const SITE_URL = Deno.env.get("SITE_URL") || "https://hrconnect-website.vercel.app";
+    const SITE_URL = Deno.env.get("SITE_URL") || "https://hrconnect.proai.com.ua";
     const FROM_EMAIL = Deno.env.get("FROM_EMAIL") || "AI-HRconnect <onboarding@resend.dev>";
     const testLabel = TEST_LABELS[test_type] || "Тест";
     const candidateUrl = `${SITE_URL}/app/candidate.html?id=${candidate.id}`;
