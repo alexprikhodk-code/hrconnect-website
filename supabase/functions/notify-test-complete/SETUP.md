@@ -42,7 +42,7 @@ Resend — модерний email-сервіс. Безкоштовно 100 ли�
 ```bash
 npm install -g supabase
 supabase login
-cd C:\Users\HP\Desktop\AI BRAIN\PROJECTS\HRconnect\website
+cd "C:\Users\HP\Desktop\PROAI\AI HR\HRconnect\website"
 supabase functions deploy notify-test-complete --project-ref tfxodvhqlilqlfviosxx
 ```
 
