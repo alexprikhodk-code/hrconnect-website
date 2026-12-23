@@ -37,11 +37,21 @@ async function signInWithGoogle(redirectAfter = '/app/') {
   return data;
 }
 
-// Офіційна кнопка Google прямо на нашому сайті: вікно входу показує адресу сайту, а не *.supabase.co.
-// Якщо скрипт Google не завантажився, лишається стара кнопка (signInWithGoogle).
+// ТЕСТОВИЙ РЕЖИМ (?gsi=1): офіційна кнопка Google прямо на сайті (без *.supabase.co у вікні входу).
+// Без ?gsi=1 працює звичайна кнопка (signInWithGoogle). Увімкнути всім лише після успішної перевірки входу.
 async function mountGoogleButton(fallbackBtn, getNext, text = 'signin_with') {
   const clientId = window.HRC_CONFIG && window.HRC_CONFIG.GOOGLE_CLIENT_ID;
   if (!fallbackBtn || !clientId || !window.crypto || !window.crypto.subtle) return;
+  if (new URLSearchParams(window.location.search).get('gsi') !== '1') return;
+  // Рядок стану під кнопкою, щоб було видно, на якому кроці зупинився вхід
+  const status = document.createElement('p');
+  status.style.cssText = 'font-size:12px;line-height:1.5;word-break:break-word;margin:8px 0 0;color:var(--c-muted)';
+  fallbackBtn.parentNode.insertBefore(status, fallbackBtn.nextSibling);
+  const say = m => { status.appendChild(document.createTextNode(m)); status.appendChild(document.createElement('br')); };
+  ['warn', 'error'].forEach(level => {
+    const original = console[level].bind(console);
+    console[level] = (...args) => { original(...args); say(args.map(String).join(' ')); };
+  });
   try {
     await new Promise((resolve, reject) => {
       const s = document.createElement('script');
@@ -55,9 +65,12 @@ async function mountGoogleButton(fallbackBtn, getNext, text = 'signin_with') {
     google.accounts.id.initialize({
       client_id: clientId,
       nonce: hashedNonce,
+      use_fedcm_for_button: true,
       callback: async ({ credential }) => {
+        say('2. Google відповів, входимо…');
         const { error } = await window.sb.auth.signInWithIdToken({ provider: 'google', token: credential, nonce });
         if (error) {
+          say('Помилка входу: ' + error.message);
           console.error('Google sign-in error:', error);
           alert('Помилка входу через Google: ' + error.message);
           return;
@@ -74,9 +87,11 @@ async function mountGoogleButton(fallbackBtn, getNext, text = 'signin_with') {
     const dark = document.documentElement.getAttribute('data-theme') === 'dark';
     google.accounts.id.renderButton(box, {
       type: 'standard', theme: dark ? 'filled_black' : 'outline', size: 'large',
-      shape: 'pill', text, locale: 'uk', width
+      shape: 'pill', text, locale: 'uk', width,
+      click_listener: () => say('1. Натискання є, чекаємо відповідь Google…')
     });
     fallbackBtn.style.display = 'none';
+    say('Тестовий режим: кнопка готова.');
   } catch (e) {
     console.warn('Google Identity Services недоступний, лишаємо стару кнопку', e);
   }
