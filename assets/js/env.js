@@ -8,3 +8,16 @@ window.HRC_CONFIG = {
   // Публічний ідентифікатор OAuth-клієнта (не секрет), той самий, що в Supabase → Auth → Google
   GOOGLE_CLIENT_ID: "628849815958-63qvltolilbla4la8dfk5t22vjr3r8hf.apps.googleusercontent.com"
 };
+
+// Адреса переходу після входу (?next=...): дозволяємо лише сторінки нашого сайту.
+// Чужі домени, javascript:, data: тощо → кабінет.
+window.safeNext = function (value) {
+  const home = window.location.origin + '/app/';
+  try {
+    const url = new URL(value || '/app/', window.location.origin);
+    const own = url.origin === window.location.origin && url.protocol === window.location.protocol;
+    return own ? url.href : home;
+  } catch (e) {
+    return home;
+  }
+};

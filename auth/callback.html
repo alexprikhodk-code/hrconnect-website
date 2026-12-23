@@ -42,8 +42,7 @@ body { display: flex; align-items: center; justify-content: center; min-height: 
       if (!hash.get('id_token')) throw new Error('Google не підтвердив вхід: ' + (hash.get('error') || 'немає відповіді'));
       const { error: idError } = await sb.auth.signInWithIdToken({ provider: 'google', token: hash.get('id_token'), nonce: saved.nonce });
       if (idError) throw idError;
-      const target = new URL(saved.next || '/app/', window.location.origin);
-      directNext = target.origin === window.location.origin ? target.href : '/app/';
+      directNext = saved.next || '/app/';
     }
 
     // Supabase auto-handles the OAuth code from URL hash
@@ -77,7 +76,7 @@ body { display: flex; align-items: center; justify-content: center; min-height: 
 
     // Get redirect target
     const params = new URLSearchParams(window.location.search);
-    const next = directNext || params.get('next') || '/app/';
+    const next = safeNext(directNext || params.get('next'));
     document.getElementById('title').textContent = '✓ Успішно увійшли!';
     document.getElementById('msg').textContent = 'Перенаправляємо в кабінет...';
     setTimeout(() => { window.location.href = next; }, 600);

@@ -59,7 +59,7 @@ document.getElementById('logoSlot').innerHTML = brandLogoSvg(56);
 
 function doGoogleLogin() {
   const params = new URLSearchParams(window.location.search);
-  const next = params.get('next') || '/app/';
+  const next = safeNext(params.get('next'));
   signInWithGoogle(next);
 }
 document.getElementById('loginForm').onsubmit = async (e) => {
@@ -70,7 +70,7 @@ document.getElementById('loginForm').onsubmit = async (e) => {
   const { data, error } = await sb.auth.signInWithPassword({ email, password });
   if (error) { err.textContent = '✗ ' + error.message; return; }
   const params = new URLSearchParams(window.location.search);
-  const next = params.get('next') || '/app/';
+  const next = safeNext(params.get('next'));
   window.location.href = next;
 };
 </script>
