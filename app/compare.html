@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<script>try{var t=localStorage.getItem("hrc_theme");if(t==="dark"||t==="aurora"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>(function(){var t;try{t=localStorage.getItem("hrc_theme")}catch(e){}document.documentElement.setAttribute("data-theme",/^(dark|light|aurora|pearl)$/.test(t)?t:"dark")})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Порівняння кандидатів — AI-HRconnect</title>
 <link rel="stylesheet" href="/assets/css/main.css">
@@ -15,7 +15,7 @@
 .compare-wrap { background: var(--c-card); border-radius: 16px; box-shadow: var(--shadow-sm); overflow: hidden; overflow-x: auto; }
 .compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .compare-table th, .compare-table td { padding: 14px 16px; text-align: left; vertical-align: middle; }
-.compare-table thead th { background: linear-gradient(135deg, #0891b2 0%, #6366f1 100%); color: white; font-weight: 700; font-size: 13px; }
+.compare-table thead th { background: var(--grad); color: var(--on-acc); font-weight: 700; font-size: 13px; }
 .compare-table thead th.sticky-col { background: #0e7490; }
 .compare-table .group-row td { background: var(--c-soft); color: var(--c-brand); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; border-top: 2px solid var(--c-line); padding: 10px 16px; }
 .compare-table tbody td { border-bottom: 1px solid var(--c-line); }
@@ -27,22 +27,22 @@
 .compare-table .candidate-header a { color: white; text-decoration: underline; opacity: 0.9; font-size: 12px; }
 
 .val-cell { font-weight: 600; font-size: 14px; }
-.val-cell.best { background: rgba(34, 197, 94, 0.12); color: #166534; }
-.val-cell.worst { background: rgba(239, 68, 68, 0.12); color: #b91c1c; }
+.val-cell.best { background: rgba(34, 197, 94, 0.12); color: var(--ok-ink); }
+.val-cell.worst { background: rgba(239, 68, 68, 0.12); color: var(--bad-ink); }
 .val-cell.empty { color: var(--c-muted); font-weight: 400; }
 
 .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
-.pill.green { background: #dcfce7; color: #166534; }
-.pill.red { background: #fee2e2; color: #b91c1c; }
-.pill.amber { background: #fef3c7; color: #b45309; }
+.pill.green { background: var(--ok-bg); color: var(--ok-ink); }
+.pill.red { background: var(--bad-bg); color: var(--bad-ink); }
+.pill.amber { background: var(--warn-bg); color: var(--warn-ink); }
 
 .empty-state { background: var(--c-card); border-radius: 14px; padding: 60px 28px; text-align: center; color: var(--c-muted); box-shadow: var(--shadow-sm); }
 
-.summary-row td { background: #fef3c7; }
-.summary-row .recommended { color: #166534; font-weight: 700; }
-.summary-row .risky { color: #b91c1c; font-weight: 700; }
+.summary-row td { background: var(--warn-bg); }
+.summary-row .recommended { color: var(--ok-ink); font-weight: 700; }
+.summary-row .risky { color: var(--bad-ink); font-weight: 700; }
 
-.mini-bar { display: inline-block; width: 80px; height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; vertical-align: middle; margin-right: 8px; }
+.mini-bar { display: inline-block; width: 80px; height: 6px; background: var(--c-line); border-radius: 999px; overflow: hidden; vertical-align: middle; margin-right: 8px; }
 .mini-bar > div { height: 100%; border-radius: 999px; }
 </style>
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -58,20 +58,21 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hrconnect-website.vercel.app/og-image.png">
+<link rel="stylesheet" href="/assets/css/glass.css">
 </head>
 <body>
 <div class="app-shell">
   <aside class="app-side">
     <div class="logo" id="sideLogo"></div>
-    <a href="/" class="nav-item">🏠 На головну сторінку сайта</a>
+    <a href="/" class="nav-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#home"/></svg>На головну сторінку сайта</a>
     <div class="nav-section">Робота з кандидатами</div>
-    <a href="/app/" class="nav-item active">📊 Дашборд</a>
-    <a href="/app/candidates.html" class="nav-item">👥 Кандидати</a>
-    <a href="/app/upload.html" class="nav-item">🤖 AI аналіз резюме</a>
+    <a href="/app/" class="nav-item active"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#dash"/></svg>Дашборд</a>
+    <a href="/app/candidates.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#people"/></svg>Кандидати</a>
+    <a href="/app/upload.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#resume"/></svg>AI аналіз резюме</a>
     <div class="nav-section">Налаштування</div>
-    <a href="/app/settings.html" class="nav-item">⚙ Профіль</a>
-    <a href="/app/subscription.html" class="nav-item">💳 Підписка</a>
-    <a href="#" onclick="signOut(); return false;" class="nav-item">↩ Вийти</a>
+    <a href="/app/settings.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#user"/></svg>Профіль</a>
+    <a href="/app/subscription.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#card"/></svg>Підписка</a>
+    <a href="#" onclick="signOut(); return false;" class="nav-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#exit"/></svg>Вийти</a>
   </aside>
 
   <main class="app-main">
@@ -259,7 +260,7 @@ function render(candidates) {
     if (c.enneagram_type == null) return '<td class="val-cell empty">—</td>';
     const t = ENNEAGRAM_TYPES[c.enneagram_type];
     const pct = (c.enneagram_percentages || {})[c.enneagram_type] || '';
-    return `<td><div style="display:flex; align-items:center; gap:8px"><span style="display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; background:${t.color}; color:white; font-weight:800; font-size:13px">${c.enneagram_type}</span><div><div style="font-weight:600">${esc(t.name)}</div><div style="color:var(--c-muted); font-size:11px">${pct}%</div></div></div></td>`;
+    return `<td><div style="display:flex; align-items:center; gap:8px"><span style="display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; background:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.22)),${t.color}; color:#0a0c1e; font-weight:800; font-size:13px">${c.enneagram_type}</span><div><div style="font-weight:600">${esc(t.name)}</div><div style="color:var(--c-muted); font-size:11px">${pct}%</div></div></div></td>`;
   }).join('') + `</tr>`;
 
   // === GROUP 5: DISC ===
@@ -268,7 +269,7 @@ function render(candidates) {
     if (!c.disc_dominant) return '<td class="val-cell empty">—</td>';
     const st = DISC_STYLES[c.disc_dominant];
     const pct = (c.disc_percentages || {})[c.disc_dominant] || '';
-    return `<td><div style="display:flex; align-items:center; gap:8px"><span style="display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:10px; background:${st.color}; color:white; font-weight:800; font-size:14px">${c.disc_profile || c.disc_dominant}</span><div><div style="font-weight:600">${esc(st.ua)}</div><div style="color:var(--c-muted); font-size:11px">${pct}%</div></div></div></td>`;
+    return `<td><div style="display:flex; align-items:center; gap:8px"><span style="display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:10px; background:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.22)),${st.color}; color:#0a0c1e; font-weight:800; font-size:14px">${c.disc_profile || c.disc_dominant}</span><div><div style="font-weight:600">${esc(st.ua)}</div><div style="color:var(--c-muted); font-size:11px">${pct}%</div></div></div></td>`;
   }).join('') + `</tr>`;
 
   ['D','I','S','C'].forEach(k => {
@@ -286,7 +287,7 @@ function render(candidates) {
     if (!c.bigfive_dominant) return '<td class="val-cell empty">—</td>';
     const dim = BIGFIVE_DIMS[c.bigfive_dominant];
     const pct = (c.bigfive_percentages || {})[c.bigfive_dominant] || '';
-    return `<td><div style="display:flex; align-items:center; gap:8px"><span style="display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:8px; background:${dim.color}; color:white; font-weight:800; font-size:13px">${c.bigfive_dominant}</span><div><div style="font-weight:600">${esc(dim.ua)}</div><div style="color:var(--c-muted); font-size:11px">${pct}%</div></div></div></td>`;
+    return `<td><div style="display:flex; align-items:center; gap:8px"><span style="display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:8px; background:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.22)),${dim.color}; color:#0a0c1e; font-weight:800; font-size:13px">${c.bigfive_dominant}</span><div><div style="font-weight:600">${esc(dim.ua)}</div><div style="color:var(--c-muted); font-size:11px">${pct}%</div></div></div></td>`;
   }).join('') + `</tr>`;
 
   ['O','C','E','A','N'].forEach(k => {
@@ -311,4 +312,5 @@ function render(candidates) {
 load();
 </script>
 <script src="/assets/js/ux.js"></script>
+<script src="/assets/js/motion.js"></script>
 </body></html>

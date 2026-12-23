@@ -87,30 +87,56 @@ function brandLogoSvg(size = 36) {
 }
 
 
-/* ===== Theme switcher: light (default) / dark / aurora — same idea as proai.com.ua ===== */
+/* ===== Theme menu: dark (brand) / light / aurora / pearl ===== */
 (function () {
-  const THEMES = ["light", "dark", "aurora"], NAMES = { light: "Світла", dark: "Темна", aurora: "Кольорова" };
+  const THEMES = [["dark", "Неон", "#05070f"], ["light", "Світла", "#f5f8fc"], ["aurora", "Аврора", "#13061f"], ["pearl", "Перлина", "#f5f0fb"]];
   const root = document.documentElement;
-  const cur = () => (THEMES.includes(root.getAttribute("data-theme")) ? root.getAttribute("data-theme") : "light");
-  const ICON =
-    '<svg class="t-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/></svg>' +
-    '<svg class="t-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg>' +
-    '<svg class="t-aurora" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.6-1.7 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-.9.7-1.7 1.7-1.7H16a5 5 0 0 0 5-5C21 6.3 17 3 12 3Z" stroke-linejoin="round"/><circle cx="7.5" cy="11.5" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.2" fill="currentColor"/><circle cx="15" cy="7.5" r="1.2" fill="currentColor"/></svg>';
-  function title(btn) { const n = THEMES[(THEMES.indexOf(cur()) + 1) % 3]; btn.title = "Тема: " + NAMES[cur()] + " — натисніть для «" + NAMES[n] + "»"; btn.setAttribute("aria-label", btn.title); }
+  const cur = () => { const t = root.getAttribute("data-theme"); return THEMES.some(x => x[0] === t) ? t : "light"; };
+  function apply(name) {
+    root.setAttribute("data-theme", name);
+    try { localStorage.setItem("hrc_theme", name); } catch (e) {}
+    sync();
+  }
+  function sync() {
+    const t = THEMES.find(x => x[0] === cur());
+    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = t[2];
+    const btn = document.querySelector(".hrc-theme"); if (!btn) return;
+    btn.firstElementChild.className = "hrc-dot " + t[0];
+    btn.title = "Тема: " + t[1]; btn.setAttribute("aria-label", "Змінити тему, зараз «" + t[1] + "»");
+    document.querySelectorAll(".hrc-menu button").forEach(b => b.setAttribute("aria-checked", String(b.dataset.t === t[0])));
+  }
+  // the new theme spreads as a circle from the button
+  function change(name, btn) {
+    if (name === cur()) return;
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      root.classList.add("theme-switching"); setTimeout(() => root.classList.remove("theme-switching"), 450);
+      return apply(name);
+    }
+    const r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.classList.add("theme-vt");
+    let done = false;
+    const vt = document.startViewTransition(() => { done = true; apply(name); });
+    setTimeout(() => { if (!done) vt.skipTransition(); }, 200);
+    vt.ready.then(() => root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
+      { duration: 650, easing: "cubic-bezier(.4,0,.2,1)", pseudoElement: "::view-transition-new(root)" })).catch(() => {});
+    vt.finished.catch(() => {}).finally(() => root.classList.remove("theme-vt"));
+  }
   function mount() {
     if (document.querySelector(".hrc-theme")) return;
-    const btn = document.createElement("button");
-    btn.type = "button"; btn.className = "hrc-theme"; btn.innerHTML = ICON;
+    const wrap = document.createElement("div"); wrap.className = "hrc-theme-wrap";
+    wrap.innerHTML = '<button type="button" class="hrc-theme" aria-haspopup="menu" aria-expanded="false"><span class="hrc-dot"></span></button><div class="hrc-menu" role="menu">' +
+      THEMES.map(t => `<button type="button" role="menuitemradio" data-t="${t[0]}"><span class="hrc-dot ${t[0]}"></span>${t[1]}</button>`).join("") + "</div>";
     const host = document.querySelector(".topnav-cta") || document.querySelector(".app-topbar");
-    if (host) { host.style.display = host.style.display || "flex"; host.style.alignItems = "center"; host.style.gap = host.style.gap || "10px"; host.appendChild(btn); }
-    else { btn.classList.add("floating"); document.body.appendChild(btn); }
-    title(btn);
-    btn.addEventListener("click", () => {
-      const n = THEMES[(THEMES.indexOf(cur()) + 1) % 3];
-      root.classList.add("theme-switching"); setTimeout(() => root.classList.remove("theme-switching"), 450);
-      root.setAttribute("data-theme", n); try { localStorage.setItem("hrc_theme", n); } catch (e) {}
-      title(btn);
-    });
+    if (host) { host.style.display = host.style.display || "flex"; host.style.alignItems = "center"; host.style.gap = host.style.gap || "10px"; host.appendChild(wrap); }
+    else { wrap.classList.add("floating"); document.body.appendChild(wrap); }
+    const btn = wrap.firstElementChild, menu = wrap.lastElementChild;
+    const open = v => { menu.classList.toggle("open", v); btn.setAttribute("aria-expanded", String(v)); };
+    btn.addEventListener("click", () => open(!menu.classList.contains("open")));
+    menu.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { open(false); change(b.dataset.t, btn); } });
+    document.addEventListener("click", e => { if (!wrap.contains(e.target)) open(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("open")) { open(false); btn.focus(); } });
+    sync();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
 })();

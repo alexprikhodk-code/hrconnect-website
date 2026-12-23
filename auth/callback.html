@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<script>try{var t=localStorage.getItem("hrc_theme");if(t==="dark"||t==="aurora"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>(function(){var t;try{t=localStorage.getItem("hrc_theme")}catch(e){}document.documentElement.setAttribute("data-theme",/^(dark|light|aurora|pearl)$/.test(t)?t:"dark")})()</script>
 <title>Вхід — AI-HRconnect</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="/assets/css/main.css">
@@ -16,6 +16,7 @@ body { display: flex; align-items: center; justify-content: center; min-height: 
 .err { background: #fee2e2; color: #991b1b; padding: 12px 16px; border-radius: 8px; font-size: 13px; margin-top: 12px; }
 </style>
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/css/glass.css">
 </head>
 <body>
 <div class="cb-card">
@@ -92,5 +93,6 @@ body { display: flex; align-items: center; justify-content: center; min-height: 
   }
 })();
 </script>
+<script src="/assets/js/motion.js"></script>
 </body>
 </html>

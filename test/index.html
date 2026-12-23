@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<script>try{var t=localStorage.getItem("hrc_theme");if(t==="dark"||t==="aurora"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>(function(){var t;try{t=localStorage.getItem("hrc_theme")}catch(e){}document.documentElement.setAttribute("data-theme",/^(dark|light|aurora|pearl)$/.test(t)?t:"light")})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Тестування — AI-HRconnect</title>
 <meta name="robots" content="noindex,nofollow">
@@ -12,7 +12,7 @@ body { background: var(--c-soft); }
 .hub-shell { max-width: 880px; margin: 0 auto; padding: 24px 20px 60px; }
 .hub-head { background: var(--c-card); border-radius: 14px; padding: 22px 26px; margin-bottom: 18px; box-shadow: var(--shadow-sm); display: flex; align-items: center; justify-content: space-between; }
 .hub-head .logo-line { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 17px; }
-.progress-wrap { background: #e2e8f0; height: 8px; border-radius: 999px; overflow: hidden; margin-top: 10px; width: 220px; }
+.progress-wrap { background: var(--c-line); height: 8px; border-radius: 999px; overflow: hidden; margin-top: 10px; width: 220px; }
 .progress-bar { background: linear-gradient(90deg, var(--c-brand) 0%, var(--c-brand-2) 100%); height: 100%; width: 0%; transition: width .4s ease; }
 .screen { background: var(--c-card); border-radius: 14px; padding: 32px 28px; box-shadow: var(--shadow-sm); margin-bottom: 16px; }
 .screen h1 { font-size: 26px; margin: 0 0 12px; }
@@ -28,20 +28,20 @@ body { background: var(--c-soft); }
 @media (max-width: 700px) { .tests-list { grid-template-columns: 1fr; } }
 .test-card { background: var(--c-card); border: 1px solid var(--c-line); border-radius: 14px; padding: 18px 20px; transition: all .2s; display: flex; flex-direction: column; gap: 10px; }
 .test-card:hover { border-color: var(--c-brand); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(8,145,178,.08); }
-.test-card.done { background: #f0fdf4; border-color: #86efac; }
+.test-card.done { background: var(--ok-bg); border-color: #86efac; }
 .test-card.done:hover { transform: none; }
 .test-card .tc-head { display: flex; align-items: center; gap: 12px; }
 .test-card .tc-ic { font-size: 28px; line-height: 1; }
 .test-card .tc-name { font-weight: 700; font-size: 15px; color: var(--c-ink); flex: 1; }
 .test-card .tc-status { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
 .test-card .tc-status.pending { background: var(--c-soft); color: var(--c-muted); }
-.test-card .tc-status.done { background: #dcfce7; color: #166534; }
+.test-card .tc-status.done { background: var(--ok-bg); color: var(--ok-ink); }
 .test-card .tc-desc { color: var(--c-muted); font-size: 12.5px; line-height: 1.5; min-height: 38px; }
 .test-card .tc-meta { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 8px; }
 .test-card .tc-time { color: var(--c-muted); font-size: 12px; }
-.test-card .tc-btn { padding: 8px 16px; background: var(--c-brand); color: white; border-radius: 8px; font-weight: 600; font-size: 13px; text-decoration: none; transition: all .15s; border: none; cursor: pointer; }
+.test-card .tc-btn { padding: 8px 16px; background: var(--c-brand); color: var(--on-acc); border-radius: 8px; font-weight: 600; font-size: 13px; text-decoration: none; transition: all .15s; border: none; cursor: pointer; }
 .test-card .tc-btn:hover { background: var(--c-brand-2); }
-.test-card .tc-btn.done { background: #dcfce7; color: #166534; cursor: default; }
+.test-card .tc-btn.done { background: var(--ok-bg); color: var(--ok-ink); cursor: default; }
 
 .stats-bar { display: flex; gap: 10px; margin-bottom: 18px; }
 .stat-pill { flex: 1; background: var(--c-card); border-radius: 10px; padding: 14px; text-align: center; box-shadow: var(--shadow-sm); }
@@ -52,6 +52,7 @@ body { background: var(--c-soft); }
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <meta name="theme-color" content="#0891b2">
+<link rel="stylesheet" href="/assets/css/glass.css">
 </head>
 <body>
 
@@ -265,5 +266,6 @@ body { background: var(--c-soft); }
   loadCandidate();
 })();
 </script>
+<script src="/assets/js/motion.js"></script>
 </body>
 </html>

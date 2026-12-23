@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<script>try{var t=localStorage.getItem("hrc_theme");if(t==="dark"||t==="aurora"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>(function(){var t;try{t=localStorage.getItem("hrc_theme")}catch(e){}document.documentElement.setAttribute("data-theme",/^(dark|light|aurora|pearl)$/.test(t)?t:"dark")})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Big Five — AI-HRconnect</title>
 <link rel="stylesheet" href="/assets/css/main.css">
@@ -28,14 +28,14 @@
 .dim-letter { width: 28px; height: 28px; border-radius: 8px; color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; }
 .dim-name { font-size: 13.5px; font-weight: 600; color: var(--c-ink); }
 .dim-name .ua { display: block; font-size: 11px; color: var(--c-muted); font-weight: 400; margin-top: 1px; }
-.dim-bar { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.dim-bar { height: 8px; background: var(--c-line); border-radius: 999px; overflow: hidden; }
 .dim-bar-fill { height: 100%; border-radius: 999px; transition: width .5s; }
 .dim-pct { text-align: right; font-weight: 700; font-size: 14px; }
 .dim-conclusion { font-size: 12.5px; color: var(--c-ink-2); line-height: 1.5; margin-top: 8px; padding: 8px 12px; background: var(--c-soft); border-left: 3px solid var(--c-brand-2); border-radius: 6px; }
 .level-tag { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 700; margin-bottom: 6px; }
-.level-tag.low { background: #fee2e2; color: #b91c1c; }
-.level-tag.mid { background: #fef3c7; color: #b45309; }
-.level-tag.high { background: #dcfce7; color: #166534; }
+.level-tag.low { background: var(--bad-bg); color: var(--bad-ink); }
+.level-tag.mid { background: var(--warn-bg); color: var(--warn-ink); }
+.level-tag.high { background: var(--ok-bg); color: var(--ok-ink); }
 
 .radar-block { display: flex; align-items: center; justify-content: center; padding: 10px 0; }
 .radar-svg { max-width: 100%; height: auto; }
@@ -64,20 +64,21 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hrconnect-website.vercel.app/og-image.png">
+<link rel="stylesheet" href="/assets/css/glass.css">
 </head>
 <body>
 <div class="app-shell">
   <aside class="app-side">
     <div class="logo" id="sideLogo"></div>
-    <a href="/" class="nav-item">🏠 На головну сторінку сайта</a>
+    <a href="/" class="nav-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#home"/></svg>На головну сторінку сайта</a>
     <div class="nav-section">Робота з кандидатами</div>
-    <a href="/app/" class="nav-item">📊 Дашборд</a>
-    <a href="/app/candidates.html" class="nav-item active">👥 Кандидати</a>
-    <a href="/app/upload.html" class="nav-item">🤖 AI аналіз резюме</a>
+    <a href="/app/" class="nav-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#dash"/></svg>Дашборд</a>
+    <a href="/app/candidates.html" class="nav-item active"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#people"/></svg>Кандидати</a>
+    <a href="/app/upload.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#resume"/></svg>AI аналіз резюме</a>
     <div class="nav-section">Налаштування</div>
-    <a href="/app/settings.html" class="nav-item">⚙ Профіль</a>
-    <a href="/app/subscription.html" class="nav-item">💳 Підписка</a>
-    <a href="#" onclick="signOut(); return false;" class="nav-item">↩ Вийти</a>
+    <a href="/app/settings.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#user"/></svg>Профіль</a>
+    <a href="/app/subscription.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#card"/></svg>Підписка</a>
+    <a href="#" onclick="signOut(); return false;" class="nav-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#exit"/></svg>Вийти</a>
   </aside>
 
   <main class="app-main">
@@ -258,4 +259,5 @@ function render(c) {
 load();
 </script>
 <script src="/assets/js/ux.js"></script>
+<script src="/assets/js/motion.js"></script>
 </body></html>

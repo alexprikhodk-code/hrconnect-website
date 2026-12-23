@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<script>try{var t=localStorage.getItem("hrc_theme");if(t==="dark"||t==="aurora"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>(function(){var t;try{t=localStorage.getItem("hrc_theme")}catch(e){}document.documentElement.setAttribute("data-theme",/^(dark|light|aurora|pearl)$/.test(t)?t:"light")})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Тест на продуктивність — AI-HRconnect</title>
 <meta name="robots" content="noindex,nofollow">
@@ -14,7 +14,7 @@ body { background: var(--c-soft); }
 .test-head .logo-line { display: flex; align-items: center; gap: 12px; font-weight: 700; }
 .test-head .back-link { font-size: 13px; color: var(--c-muted); text-decoration: none; }
 .test-head .back-link:hover { color: var(--c-brand); }
-.progress-wrap { background: #e2e8f0; height: 8px; border-radius: 999px; overflow: hidden; margin-top: 10px; }
+.progress-wrap { background: var(--c-line); height: 8px; border-radius: 999px; overflow: hidden; margin-top: 10px; }
 .progress-bar { background: linear-gradient(90deg, var(--c-brand) 0%, var(--c-brand-2) 100%); height: 100%; width: 0%; transition: width .3s ease; }
 .screen { background: var(--c-card); border-radius: 14px; padding: 32px 28px; box-shadow: var(--shadow-sm); }
 .screen h1 { font-size: 26px; margin: 0 0 12px; }
@@ -30,11 +30,11 @@ textarea.form-input { min-height: 70px; resize: vertical; font-family: inherit; 
 .radio-row { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--c-line); border-radius: 8px; cursor: pointer; transition: all .15s; }
 .radio-row:hover { border-color: var(--c-brand); background: var(--c-soft); }
 .radio-row input { margin: 0; }
-.radio-row.checked { border-color: var(--c-brand); background: #eff6fb; }
+.radio-row.checked { border-color: var(--c-brand); background: rgba(var(--c-acc-rgb),.09); }
 .yn-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
 .yn-btn { padding: 14px; border: 1px solid var(--c-line); background: var(--c-card); border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 600; transition: all .15s; }
 .yn-btn:hover { border-color: var(--c-brand); }
-.yn-btn.checked { border-color: var(--c-brand); background: var(--c-brand); color: white; }
+.yn-btn.checked { border-color: var(--c-brand); background: var(--c-brand); color: var(--on-acc); }
 .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; }
 .screen-error { color: var(--c-red); font-size: 14px; margin-top: 10px; }
 .finish-icon { font-size: 64px; text-align: center; margin-bottom: 18px; }
@@ -50,6 +50,7 @@ textarea.form-input { min-height: 70px; resize: vertical; font-family: inherit; 
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <meta name="theme-color" content="#0891b2">
+<link rel="stylesheet" href="/assets/css/glass.css">
 </head>
 <body>
 
@@ -109,5 +110,6 @@ textarea.form-input { min-height: 70px; resize: vertical; font-family: inherit; 
 <script src="/assets/js/auth.js"></script>
 <script src="/test/questions.js"></script>
 <script src="/test/productivity/test.js"></script>
+<script src="/assets/js/motion.js"></script>
 </body>
 </html>

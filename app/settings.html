@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<script>try{var t=localStorage.getItem("hrc_theme");if(t==="dark"||t==="aurora"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>(function(){var t;try{t=localStorage.getItem("hrc_theme")}catch(e){}document.documentElement.setAttribute("data-theme",/^(dark|light|aurora|pearl)$/.test(t)?t:"dark")})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Профіль — AI-HRconnect</title>
 <link rel="stylesheet" href="/assets/css/main.css">
@@ -19,20 +19,21 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hrconnect-website.vercel.app/og-image.png">
+<link rel="stylesheet" href="/assets/css/glass.css">
 </head>
 <body>
 <div class="app-shell">
   <aside class="app-side">
     <div class="logo" id="sideLogo"></div>
-    <a href="/" class="nav-item">🏠 На головну сторінку сайта</a>
+    <a href="/" class="nav-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#home"/></svg>На головну сторінку сайта</a>
     <div class="nav-section">Робота з кандидатами</div>
-    <a href="/app/" class="nav-item">📊 Дашборд</a>
-    <a href="/app/candidates.html" class="nav-item">👥 Кандидати</a>
-    <a href="/app/upload.html" class="nav-item">🤖 AI аналіз резюме</a>
+    <a href="/app/" class="nav-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#dash"/></svg>Дашборд</a>
+    <a href="/app/candidates.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#people"/></svg>Кандидати</a>
+    <a href="/app/upload.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#resume"/></svg>AI аналіз резюме</a>
     <div class="nav-section">Налаштування</div>
-    <a href="/app/settings.html" class="nav-item active">⚙ Профіль</a>
-    <a href="/app/subscription.html" class="nav-item">💳 Підписка</a>
-    <a href="#" onclick="signOut(); return false;" class="nav-item">↩ Вийти</a>
+    <a href="/app/settings.html" class="nav-item active"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#user"/></svg>Профіль</a>
+    <a href="/app/subscription.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#card"/></svg>Підписка</a>
+    <a href="#" onclick="signOut(); return false;" class="nav-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#exit"/></svg>Вийти</a>
   </aside>
 
   <main class="app-main">
@@ -81,4 +82,5 @@ document.getElementById('profileForm').onsubmit = async (e) => {
 };
 </script>
 <script src="/assets/js/ux.js"></script>
+<script src="/assets/js/motion.js"></script>
 </body></html>

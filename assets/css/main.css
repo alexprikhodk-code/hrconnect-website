@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Unbounded:wght@400..900&display=swap');
 :root {
   --c-bg: #fafbfc;
   --c-card: #ffffff;
@@ -344,20 +344,46 @@ h1, h2, h3, h4 { color: var(--c-ink); }
 .test-modal-inner { background: var(--c-card); }
 .app-main { color: var(--c-ink); }
 
-/* theme switcher button */
-.hrc-theme { width: 40px; height: 40px; flex: none; border-radius: 12px; display: inline-grid; place-items: center; padding: 0; cursor: pointer;
-  border: 1px solid var(--c-line); background: color-mix(in srgb, var(--c-card) 80%, transparent); color: var(--c-muted); transition: .25s; }
-.hrc-theme:hover { color: var(--c-ink); border-color: var(--c-brand); box-shadow: 0 0 24px -6px rgba(var(--c-acc-rgb),.6); }
-.hrc-theme svg { width: 18px; height: 18px; display: none; }
-:root:not([data-theme]) .hrc-theme .t-light, :root[data-theme="light"] .hrc-theme .t-light,
-:root[data-theme="dark"] .hrc-theme .t-dark, :root[data-theme="aurora"] .hrc-theme .t-aurora { display: block; }
-.hrc-theme.floating { position: fixed; top: 14px; right: 14px; z-index: 9000; }
+/* status colours: one set per theme, used by every pill and badge */
+:root { --on-acc: #fff; --ok-bg: #dcfce7; --ok-ink: #166534; --warn-bg: #fef3c7; --warn-ink: #92400e; --bad-bg: #fee2e2; --bad-ink: #b91c1c; --ai-bg: #f3e8ff; --ai-ink: #6b21a8; }
+:root[data-theme="dark"] { --on-acc: #04121a; }
+:root[data-theme="aurora"] { --on-acc: #24061c; }
+:root[data-theme="dark"], :root[data-theme="aurora"] { --ok-bg: rgba(34,197,94,.17); --ok-ink: #7ff0a8; --warn-bg: rgba(245,158,11,.17); --warn-ink: #fcd06a; --bad-bg: rgba(248,80,80,.18); --bad-ink: #ffa3a3; --ai-bg: rgba(168,85,247,.2); --ai-ink: #d9b8ff; }
+/* light brand gradient: dark enough for white text */
+:root { --grad: linear-gradient(110deg, #087f9e 0%, #2563eb 55%, #6d3bed 100%); }
+
+/* 4th theme: pearl, a light one with violet and pink */
+:root[data-theme="pearl"] {
+  --c-bg: #f5f0fb; --c-card: #ffffff; --c-soft: #f3ecfb; --c-ink: #21103a; --c-ink-2: #46345f; --c-muted: #6d5b87; --c-line: rgba(109,59,170,.16);
+  --c-brand: #7c3aed; --c-brand-2: #c0267e; --c-acc-rgb: 124,58,237; --c-glass: rgba(250,246,255,.72);
+  --grad: linear-gradient(110deg, #7c3aed 0%, #b326c4 50%, #d61f69 100%);
+  --shadow-sm: 0 1px 2px rgba(60,20,110,.05), 0 8px 24px -10px rgba(90,40,160,.16); --shadow-md: 0 30px 60px -24px rgba(90,40,160,.32);
+  color-scheme: light;
+}
+:root[data-theme="pearl"] body { background: radial-gradient(60% 40% at 100% 0%, rgba(236,72,153,.14), transparent 60%), radial-gradient(50% 40% at 0% 10%, rgba(124,58,237,.14), transparent 60%), var(--c-bg); background-attachment: fixed; }
+
+/* theme menu */
+.hrc-theme-wrap { position: relative; flex: none; }
+.hrc-theme-wrap.floating { position: fixed; top: 14px; right: 14px; z-index: 9000; }
+.hrc-theme { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; padding: 0; cursor: pointer;
+  border: 1px solid var(--c-line); background: color-mix(in srgb, var(--c-card) 80%, transparent); transition: border-color .25s, box-shadow .25s; }
+.hrc-theme:hover, .hrc-theme[aria-expanded="true"] { border-color: var(--c-brand); box-shadow: 0 0 24px -6px rgba(var(--c-acc-rgb),.7); }
+.hrc-dot { display: block; width: 20px; height: 20px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), 0 0 0 1px rgba(0,0,0,.12); }
+.hrc-dot.light { background: linear-gradient(135deg, #ffffff 50%, #0891b2 50%); } .hrc-dot.dark { background: linear-gradient(135deg, #0b1430 50%, #22d3ee 50%); }
+.hrc-dot.aurora { background: linear-gradient(135deg, #ff5fcf, #ffa94d); } .hrc-dot.pearl { background: linear-gradient(135deg, #f1e6ff 45%, #b326c4); }
+.hrc-menu { position: absolute; right: 0; top: calc(100% + 10px); width: 190px; padding: 8px; border-radius: 20px; display: grid; gap: 2px; z-index: 200;
+  border: 1px solid var(--c-line); background: var(--c-card); box-shadow: var(--shadow-md);
+  opacity: 0; visibility: hidden; transform: translateY(-8px) scale(.96); transform-origin: 100% 0; transition: opacity .2s, transform .28s cubic-bezier(.2,1.3,.4,1), visibility .2s; }
+.hrc-menu.open { opacity: 1; visibility: visible; transform: none; }
+.hrc-menu button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 13px; background: none; color: var(--c-ink); font: 600 14px/1 "Manrope", sans-serif; cursor: pointer; text-align: left; }
+.hrc-menu button:hover { background: rgba(var(--c-acc-rgb),.1); }
+.hrc-menu button[aria-checked="true"] { background: rgba(var(--c-acc-rgb),.16); }
 html.theme-switching *, html.theme-switching *::before { transition: background-color .4s, color .4s, border-color .4s, box-shadow .4s !important; }
 
 /* micro-motion: lift + gentle wiggle on hover (same feel as proai.com.ua) */
 @keyframes hrcWiggle { 0%,100% { rotate: 0deg } 18% { rotate: calc(var(--wig) * -1) } 36% { rotate: var(--wig) } 54% { rotate: calc(var(--wig) * -.6) } 72% { rotate: calc(var(--wig) * .35) } 88% { rotate: calc(var(--wig) * -.12) } }
 .cost-card, .test-card, .kpi-card, .summary-card, .point-block, .pricing-grid > .card, .feature-img { --wig: .9deg; }
-.btn, .tier-badge, .hx-pill, .cost-icon, .test-icon, .hrc-theme { --wig: 2deg; }
+.btn, .tier-badge, .hx-pill, .cost-icon, .test-icon, .hrc-theme { --wig: 1.6deg; }
 @media (hover: hover) {
   .cost-card:hover, .test-card:hover, .kpi-card:hover, .summary-card:hover, .pricing-grid > .card:hover, .hx-card:hover { animation: hrcWiggle .7s ease-in-out; }
   .btn:hover, .hx-pill:hover, .cost-card:hover .cost-icon, .test-card:hover .test-icon, .hrc-theme:hover { animation: hrcWiggle .6s ease-in-out; }
@@ -386,4 +412,4 @@ html.theme-switching *, html.theme-switching *::before { transition: background-
 @media (max-width: 820px) { .hx-mock { grid-template-columns: 1fr; } .hx-float { display: none; } }
 
 /* reports / printing always light */
-@media print { :root, :root[data-theme] { --c-bg: #fff; --c-card: #fff; --c-soft: #f6f8fb; --c-ink: #0b1220; --c-ink-2: #334155; --c-muted: #5b6b85; --c-line: #e3e9f2; color-scheme: light; } body { background: #fff !important; } .hrc-theme { display: none !important; } }
+@media print { :root, :root[data-theme] { --c-bg: #fff; --c-card: #fff; --c-soft: #f6f8fb; --c-ink: #0b1220; --c-ink-2: #334155; --c-muted: #5b6b85; --c-line: #e3e9f2; --ok-bg: #dcfce7; --ok-ink: #166534; --warn-bg: #fef3c7; --warn-ink: #92400e; --bad-bg: #fee2e2; --bad-ink: #b91c1c; --ai-bg: #f3e8ff; --ai-ink: #6b21a8; color-scheme: light; } body { background: #fff !important; } .hrc-theme-wrap { display: none !important; } }

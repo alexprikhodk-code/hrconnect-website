@@ -2,16 +2,12 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<script>try{var t=localStorage.getItem("hrc_theme");if(t==="dark"||t==="aurora"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>(function(){var t;try{t=localStorage.getItem("hrc_theme")}catch(e){}document.documentElement.setAttribute("data-theme",/^(dark|light|aurora|pearl)$/.test(t)?t:"dark")})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI-HRconnect — Найм без втрачених годин на нерезультативних кандидатів</title>
 <meta name="description" content="AI-платформа для тестування кандидатів. Розсилайте посилання, отримуйте автоматичний аналіз продуктивності і вердикт по найму.">
 <link rel="stylesheet" href="/assets/css/main.css">
 <style>
-.hero-img-grid { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; max-width: 1080px; margin: 50px auto 0; }
-.hero-img-grid img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; box-shadow: 0 12px 40px rgba(15,30,50,0.15); }
-.hero-img-grid .big { grid-row: span 2; height: 100%; min-height: 380px; }
-.feature-img { width: 100%; height: 240px; object-fit: cover; border-radius: 12px; margin-bottom: 16px; }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; padding: 60px 0 32px; color: #cfd9e3; }
 .footer-grid h4 { color: white; font-size: 14px; margin: 0 0 16px; }
 .footer-grid a { color: #cfd9e3; font-size: 14px; line-height: 2; display: block; }
@@ -20,8 +16,7 @@
 .footer-grid .contact-row .icon { width: 18px; opacity: 0.6; }
 .footer-bottom { border-top: 1px solid #16213a; padding: 18px 0; text-align: center; color: #6b8197; font-size: 12px; }
 @media (max-width: 900px) {
-  .hero-img-grid, .footer-grid { grid-template-columns: 1fr; }
-  .hero-img-grid .big { grid-row: auto; min-height: 220px; }
+  .footer-grid { grid-template-columns: 1fr; }
 }
 
 .pricing-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:40px; max-width:1180px; margin-left:auto; margin-right:auto; align-items:stretch; }
@@ -29,33 +24,6 @@
 .pricing-grid > .card > p.muted { flex:1; }
 @media (max-width: 1080px) { .pricing-grid { grid-template-columns:repeat(2,1fr); max-width:720px; } }
 @media (max-width: 560px) { .pricing-grid { grid-template-columns:1fr; max-width:420px; } }
-
-.cost-section { padding: 90px 0; background: var(--c-soft); }
-.cost-badge { display: inline-block; background: #fef3c7; color: #92400e; padding: 10px 22px; border-radius: 999px; font-weight: 700; font-size: 16px; letter-spacing: 0.04em; text-transform: uppercase; }
-.cost-section h2 { font-size: 38px; line-height: 1.18; max-width: 760px; margin: 18px auto 14px; }
-.cost-section .sub { font-size: 16px; color: var(--c-muted); max-width: 620px; margin: 0 auto 50px; text-align: center; }
-.cost-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1200px; margin: 0 auto; }
-.cost-card { background: var(--c-card); border-radius: 18px; padding: 28px 26px; text-align: left; box-shadow: 0 2px 20px rgba(15,30,50,0.06); display: flex; flex-direction: column; min-height: 290px; }
-.cost-icon { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 22px; }
-.cost-icon.c1 { background: #fde68a; }
-.cost-icon.c2 { background: #bbf7d0; }
-.cost-icon.c3 { background: #e0e7ff; }
-.cost-icon.c4 { background: #fecaca; }
-.cost-num { font-size: 40px; font-weight: 800; line-height: 1.1; margin-bottom: 14px; color: var(--c-ink); letter-spacing: -0.02em; min-height: 90px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
-.cost-unit { color: var(--c-accent); font-size: 24px; font-weight: 700; }
-.cost-desc { font-size: 14px; color: var(--c-ink-2); line-height: 1.5; margin-top: auto; }
-@media (max-width: 1000px) { .cost-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .cost-grid { grid-template-columns: 1fr; } .cost-section h2 { font-size: 28px; } }
-
-.tests-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.test-card { background: var(--c-card); border-radius: 14px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 2px 12px rgba(15,30,50,0.05); cursor: pointer; transition: all .2s; border: 1px solid transparent; }
-.test-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(15,30,50,0.12); border-color: var(--c-brand); }
-.test-card h3 { font-size: 17px; margin: 12px 0 6px; }
-.test-card p { font-size: 13.5px; line-height: 1.5; margin: 0 0 12px; }
-.test-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
-.test-meta { font-size: 11.5px; color: var(--c-muted); margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--c-line); }
-@media (max-width: 900px) { .tests-grid { grid-template-columns: repeat(2,1fr); } }
-@media (max-width: 560px) { .tests-grid { grid-template-columns: 1fr; } }
 
 .test-modal { display: none; position: fixed; inset: 0; background: rgba(15,30,50,0.55); z-index: 9990; align-items: center; justify-content: center; padding: 20px; }
 .test-modal.open { display: flex; }
@@ -68,43 +36,6 @@
 .test-modal p, .test-modal li { font-size: 14px; line-height: 1.6; color: var(--c-ink-2); }
 .test-modal ul { padding-left: 20px; margin: 8px 0; }
 
-.predictive-badge { display: inline-block; background: #dcfce7; color: #166534; padding: 10px 22px; border-radius: 999px; font-weight: 700; font-size: 16px; letter-spacing: 0.04em; text-transform: uppercase; }
-
-/* ====== Interactive hover lift on all blocks ====== */
-.cost-card,
-.card,
-.test-card,
-details.card,
-.pricing-grid > .card {
-  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-}
-.cost-card:hover,
-.card:hover,
-.pricing-grid > .card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 36px rgba(15,30,50,0.14);
-}
-.test-card:hover { /* already had hover; add stronger glow */
-  box-shadow: 0 16px 40px rgba(8,145,178,0.18);
-  transform: translateY(-5px);
-}
-details.card { cursor: pointer; }
-details.card:hover { background: var(--c-soft); }
-details.card summary { transition: color .2s; }
-details.card:hover summary { color: var(--c-brand); }
-
-/* Image hover — subtle scale */
-.hero-img-grid img,
-.feature-img,
-section img {
-  transition: transform .5s ease, box-shadow .4s ease;
-}
-.hero-img-grid img:hover,
-.feature-img:hover,
-section img:hover {
-  transform: scale(1.02);
-  box-shadow: 0 20px 50px rgba(15,30,50,0.18);
-}
 
 /* ====== Scroll-triggered fade-in ====== */
 .reveal {
@@ -278,11 +209,13 @@ section img:hover {
 <meta name="twitter:image" content="https://hrconnect-website.vercel.app/og-image.png">
 <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 <script src="/assets/js/env.js"></script>
+<link rel="stylesheet" href="/assets/css/glass.css">
 </head>
 <body>
 
+<div class="scrollbar" aria-hidden="true"></div>
 <nav class="topnav">
-  <div class="container topnav-inner">
+  <div class="topnav-inner">
     <a href="/" class="topnav-logo" id="navLogo"></a>
     <div class="topnav-links">
       <a href="#features">Можливості</a>
@@ -291,147 +224,142 @@ section img:hover {
       <a href="#faq">FAQ</a>
     </div>
     <div class="topnav-cta">
-      <button onclick="openQuestionModal()" class="btn btn-ghost" style="border-color:var(--c-accent); color:var(--c-accent)">💬 Задай питання</button>
+      <button onclick="openQuestionModal()" class="btn btn-ghost ask">Задати питання</button>
       <a href="/login.html" class="btn btn-ghost">Увійти</a>
-      <a href="/register.html" class="btn btn-primary">Спробувати безкоштовно</a>
+      <a href="/register.html" class="btn btn-primary">Спробувати</a>
     </div>
   </div>
 </nav>
 
-<section class="hx-hero" style="padding:96px 0 48px">
-  <div class="container" style="text-align:center">
-    <div class="hx-pill"><i></i>AI-платформа найму · від PRO AI</div>
-    <h1 style="max-width:880px; margin:0 auto 18px; font-size:clamp(30px,5vw,56px)">Найм <span class="hx-grad">без втрачених годин</span> на нерезультативних кандидатів</h1>
-    <p style="font-size:18px; color:var(--c-muted); max-width:680px; margin:0 auto 32px">
-      Відправляєте кандидату посилання — він проходить AI-тест на продуктивність — ви отримуєте вердикт у кабінеті. 15 хвилин замість тижня співбесід.
-    </p>
-    <div class="flex gap-2 items-center" style="justify-content:center">
-      <a href="/register.html" class="btn btn-primary btn-lg">Почати безкоштовно →</a>
-      <a href="#features" class="btn btn-ghost btn-lg">Як це працює</a>
+<section class="hx-hero">
+  <div class="wrap hero-split">
+    <div class="hero-copy">
+      <div class="hx-pill"><i></i>AI-платформа найму від PRO AI</div>
+      <h1>Найм <span class="hx-grad">без втрачених годин</span> на нерезультативних кандидатів</h1>
+      <p class="lead">Відправляєте кандидату посилання — він проходить AI-тест на продуктивність — ви отримуєте вердикт у кабінеті. 15 хвилин замість тижня співбесід.</p>
+      <div class="hero-cta">
+        <a href="/register.html" class="btn btn-primary btn-lg">Почати безкоштовно</a>
+        <a href="#features" class="btn btn-ghost btn-lg">Як це працює</a>
+      </div>
+      <p class="hero-note">Бета-версія: безкоштовний демо-доступ на 1 місяць, без картки</p>
     </div>
-    <p class="muted mt-4" style="font-size:13px">Бета-версія · безкоштовний демо-доступ на 1 місяць · без картки</p>
-
-    <div class="hx-mock reveal" aria-hidden="true">
-      <div class="hx-float a">⚡ Вердикт за <b style="margin-left:4px">15 хв</b></div>
-      <div class="hx-card">
-        <h5>Кандидати · сьогодні</h5>
-        <div class="hx-row"><div class="hx-ava">ОК</div><div><b>Олена Коваль</b><small>Менеджер з продажу · 6/6 тестів</small></div><span class="hx-tag hx-ok">Рекомендовано</span></div>
-        <div class="hx-row"><div class="hx-ava">АМ</div><div><b>Андрій Мельник</b><small>Керуючий · 4/6 тестів</small></div><span class="hx-tag hx-warn">З застереженнями</span></div>
-        <div class="hx-row"><div class="hx-ava">ІТ</div><div><b>Ірина Ткаченко</b><small>Адміністратор · AI-аналіз резюме</small></div><span class="hx-tag hx-no">Не рекомендовано</span></div>
+    <div class="stage">
+      <div class="stack open" aria-hidden="true">
+          <div class="sk sk-head" style="--i:0"><div class="sk-ava">ОК</div><div><b>Олена Коваль</b><span>Менеджер з продажу, приклад</span></div></div>
+          <div class="sk sk-row" style="--i:1; --w:86%"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#productivity"/></svg><span>Продуктивність</span><em>86</em><i></i></div>
+          <div class="sk sk-row" style="--i:2; --w:72%"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#enneagram"/></svg><span>Еннеаграма</span><em>Тип 3</em><i></i></div>
+          <div class="sk sk-row" style="--i:3; --w:64%"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#disc"/></svg><span>DISC</span><em>D/I</em><i></i></div>
+          <div class="sk sk-row" style="--i:4; --w:78%"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#bigfive"/></svg><span>Big Five</span><em>C</em><i></i></div>
+          <div class="sk sk-row" style="--i:5; --w:74%"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#iq"/></svg><span>IQ</span><em>118</em><i></i></div>
+          <div class="sk sk-row" style="--i:6; --w:91%"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#reproduction"/></svg><span>Відтворення</span><em>91</em><i></i></div>
+          <div class="sk sk-verdict" style="--i:7"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Рекомендовано до найму</div>
       </div>
-      <div class="hx-card">
-        <h5>Профіль кандидата</h5>
-        <div class="hx-meter"><span>Продуктивність <em style="font-style:normal">86</em></span><i style="--w:86%"></i></div>
-        <div class="hx-meter"><span>IQ <em style="font-style:normal">118</em></span><i style="--w:74%"></i></div>
-        <div class="hx-meter"><span>Відтворення <em style="font-style:normal">91</em></span><i style="--w:91%"></i></div>
-        <div class="hx-verdict"><b>AI-висновок:</b> бачить продукт посади, має вимірювані результати, план перевищує.</div>
-      </div>
-      <div class="hx-float b">🧠 6 методик + AI-аналіз резюме</div>
+      <button type="button" class="stack-btn"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#layers"/></svg><span>Скласти у вердикт</span></button>
+      <p class="disclaimer">Це рекомендація на основі аналізу тестів і резюме. Остаточне рішення за особою, яка наймає персонал.</p>
     </div>
   </div>
 </section>
 
-
-<section class="cost-section">
-  <div class="container" style="text-align:center">
-    <div class="cost-badge">Класичний найм</div>
-    <h2 class="reveal">Чому HR-процес «як завжди» —<br>це дорого</h2>
-    <p class="sub">Скільки коштує підбір однієї людини, якщо рахувати чесно</p>
-    <div class="cost-grid">
-      <div class="cost-card reveal reveal-delay-1">
-        <div class="cost-icon c1">⏱</div>
-        <div class="cost-num">1,5-2 <span class="cost-unit">год</span></div>
-        <div class="cost-desc">щодня витрачає керівник на перегляд резюме та анкет</div>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Чому HR-процес «як завжди» — це дорого</h2>
+      <p>Скільки коштує підбір однієї людини, якщо рахувати чесно</p>
+    </div>
+    <div class="bento">
+      <div class="tile t-big reveal">
+        <strong>від 100 тис&nbsp;₴</strong>
+        <div class="losses"><span>пошук</span><span>простій посади</span><span>заміна</span><span>навчання</span><span>недоотриманий прибуток</span></div>
+        <p>Вартість помилки найму одного співробітника, якщо скласти ці п'ять втрат.</p>
       </div>
-      <div class="cost-card reveal reveal-delay-2">
-        <div class="cost-icon c2">💸</div>
-        <div class="cost-num">від 100 <span class="cost-unit">тис ₴</span></div>
-        <div class="cost-desc">вартість помилки найму одного співробітника: пошук, простій посади, заміна, навчання, недоотриманий прибуток</div>
+      <div class="tile t-day reveal reveal-delay-1">
+        <strong>1,5–2 години</strong>
+        <div class="day" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p>щодня витрачає керівник на перегляд резюме та анкет. Це до чверті робочого дня.</p>
       </div>
-      <div class="cost-card reveal reveal-delay-3">
-        <div class="cost-icon c3">📅</div>
-        <div class="cost-num" style="flex-direction:column; align-items:flex-start; gap:6px">
-          <div>10-14 <span class="cost-unit">днів</span></div>
-          <div>2-3 <span class="cost-unit">місяці</span></div>
-        </div>
-        <div class="cost-desc">10-14 днів — для лінійних співробітників. 2-3 місяці — для керівників топ-ланки</div>
+      <div class="tile t-time reveal reveal-delay-2">
+        <strong>10–14 днів</strong>
+        <div class="span" aria-hidden="true"><i></i><i></i></div>
+        <p>на лінійного співробітника. На керівника топ-ланки — 2–3 місяці.</p>
       </div>
-      <div class="cost-card reveal reveal-delay-4">
-        <div class="cost-icon c4">🎯</div>
-        <div class="cost-num">до 50 <span class="cost-unit">%</span></div>
-        <div class="cost-desc">точність рішення «по інтуїції» — фактично рулетка: вгадав або ні</div>
+      <div class="tile t-luck reveal reveal-delay-3">
+        <strong>до 50%</strong>
+        <div class="ring" aria-hidden="true"></div>
+        <p>точність рішення «по інтуїції»: вгадав або ні.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="features" style="padding:80px 0">
-  <div class="container" style="text-align:center">
-    <div class="predictive-badge">Найм за предиктивним аналізом кандидатів</div>
-    <h2 class="text-center" style="margin-top:18px">Від вакансії до вердикту — три кроки</h2>
-    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:40px">
-      <div class="card reveal">
-        <img class="feature-img" src="https://images.unsplash.com/photo-1556745753-b2904692b3cd?auto=format&fit=crop&w=600&q=80" alt="HR створює запит">
-        <div style="font-size:32px; color:var(--c-brand); font-weight:800">①</div>
-        <h3>Створюєте кандидата</h3>
+<section id="features" class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Від вакансії до вердикту — три кроки</h2>
+      <p>Найм за предиктивним аналізом кандидатів</p>
+    </div>
+    <div class="steps">
+      <div class="card step reveal">
+        <div class="scene" aria-hidden="true"><div class="bar"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#people"/></svg>Менеджер з продажу</div><div class="bar"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Посилання скопійовано</div></div>
+        <h3><b>1</b>Створюєте кандидата</h3>
         <p class="muted">У кабінеті натискаєте «+ Запросити», отримуєте унікальне посилання — копіюєте кандидату у месенджер.</p>
       </div>
-      <div class="card reveal">
-        <img class="feature-img" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80" alt="Кандидат проходить тест">
-        <div style="font-size:32px; color:var(--c-brand); font-weight:800">②</div>
-        <h3>Кандидат проходить тест</h3>
+      <div class="card step reveal reveal-delay-1">
+        <div class="scene" aria-hidden="true"><div>Я доводжу розпочате до результату</div><div class="yn"><span class="on">Так</span><span>Ні</span></div></div>
+        <h3><b>2</b>Кандидат проходить тест</h3>
         <p class="muted">15 хвилин адаптивної анкети про продуктивність, особистість, IQ і здатність відтворювати інструкції.</p>
       </div>
-      <div class="card reveal">
-        <img class="feature-img" src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=80" alt="HR отримує аналітику">
-        <div style="font-size:32px; color:var(--c-brand); font-weight:800">③</div>
-        <h3>AI-вердикт у кабінеті</h3>
+      <div class="card step reveal reveal-delay-2">
+        <div class="scene" aria-hidden="true"><div class="bar"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#productivity"/></svg>Продуктивний</div><div class="bar ok"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Рекомендовано до найму</div></div>
+        <h3><b>3</b>AI-вердикт у кабінеті</h3>
         <p class="muted">Продуктивний та ефективний співробітник чи виконавець, ризики, рекомендації по найму — із цитатами з відповідей кандидата.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="tests" style="padding:80px 0; background:var(--c-soft)">
-  <div class="container">
-    <h2 class="text-center reveal">Що оцінюємо · 6 методик</h2>
-    <p class="text-center muted" style="max-width:680px; margin:10px auto 40px">Шість тестів, що дають повну картину кандидата ще до співбесіди. Натисніть на картку, щоб дізнатися деталі.</p>
+<section id="tests" class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Шість методик — повна картина до співбесіди</h2>
+      <p>Натисніть на картку, щоб дізнатися, що вимірює тест і що отримує HR.</p>
+    </div>
     <div class="tests-grid">
-      <div class="test-card reveal reveal-delay-2" data-test="productivity">
-        <div class="test-icon" style="background:#dbeafe">📋</div>
+      <div class="test-card main reveal" data-test="productivity">
+        <div class="test-icon"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#productivity"/></svg></div>
         <h3>Тест на продуктивність</h3>
         <p class="muted">Чи бачить людина продукт своєї посади та чи має конкретні результати</p>
-        <div class="test-meta">⏱ 15-20 хв · 13 питань + 20 так/ні</div>
+        <div class="points" aria-hidden="true"><span><i style="--h:62%; --n:0"></i>A</span><span><i style="--h:78%; --n:1"></i>B</span><span><i style="--h:55%; --n:2"></i>C</span><span><i style="--h:40%; --n:3"></i>D</span><span><i style="--h:70%; --n:4"></i>E</span><span><i style="--h:84%; --n:5"></i>F</span><span><i style="--h:58%; --n:6"></i>G</span><span><i style="--h:49%; --n:7"></i>H</span><span><i style="--h:66%; --n:8"></i>I</span><span><i style="--h:36%; --n:9"></i>J</span></div>
+        <div class="test-meta">15-20 хвилин, 13 питань і 20 тверджень «так/ні»</div>
       </div>
-      <div class="test-card reveal reveal-delay-3" data-test="enneagram">
-        <div class="test-icon" style="background:#ede9fe">🌀</div>
+      <div class="test-card reveal reveal-delay-1" data-test="enneagram">
+        <div class="test-icon"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#enneagram"/></svg></div>
         <h3>Еннеаграма</h3>
         <p class="muted">9 типів особистості — що внутрішньо рухає кандидатом</p>
-        <div class="test-meta">⏱ 10 хв · 45 тверджень</div>
+        <div class="test-meta">10 хвилин, 45 тверджень</div>
       </div>
-      <div class="test-card reveal reveal-delay-4" data-test="disc">
-        <div class="test-icon" style="background:#fee2e2">📊</div>
+      <div class="test-card reveal reveal-delay-2" data-test="disc">
+        <div class="test-icon"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#disc"/></svg></div>
         <h3>DISC</h3>
-        <p class="muted">Стиль робочої поведінки (Dominance / Influence / Steadiness / Conscientiousness)</p>
-        <div class="test-meta">⏱ 7-10 хв · 24 твердження</div>
+        <p class="muted">Стиль робочої поведінки: домінантність, вплив, стабільність, сумлінність</p>
+        <div class="test-meta">7-10 хвилин, 24 твердження</div>
       </div>
-      <div class="test-card reveal reveal-delay-1" data-test="bigfive">
-        <div class="test-icon" style="background:#ddd6fe">🌌</div>
+      <div class="test-card reveal" data-test="bigfive">
+        <div class="test-icon"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#bigfive"/></svg></div>
         <h3>Big Five (OCEAN)</h3>
         <p class="muted">5 наукових вимірів — найбільш валідована академічна модель</p>
-        <div class="test-meta">⏱ 8-12 хв · 30 тверджень</div>
+        <div class="test-meta">8-12 хвилин, 30 тверджень</div>
       </div>
-      <div class="test-card reveal reveal-delay-2" data-test="iq">
-        <div class="test-icon" style="background:#fef3c7">🧠</div>
+      <div class="test-card reveal reveal-delay-1" data-test="iq">
+        <div class="test-icon"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#iq"/></svg></div>
         <h3>IQ — когнітивні здібності</h3>
         <p class="muted">Логіка, лічба, аналогії, числові послідовності — з таймером</p>
-        <div class="test-meta">⏱ 15 хв · 15 завдань · обмеження часу</div>
+        <div class="test-meta">15 хвилин, 15 завдань, обмеження часу</div>
       </div>
-      <div class="test-card reveal reveal-delay-3" data-test="reproduction">
-        <div class="test-icon" style="background:#dcfce7">👁️</div>
+      <div class="test-card reveal reveal-delay-2" data-test="reproduction">
+        <div class="test-icon"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#reproduction"/></svg></div>
         <h3>Здатність відтворення</h3>
         <p class="muted">Точність сприйняття та повторення інструкцій — критично для багатьох ролей</p>
-        <div class="test-meta">⏱ 5 хв · 10 завдань</div>
+        <div class="test-meta">5 хвилин, 10 завдань</div>
       </div>
     </div>
   </div>
@@ -444,11 +372,12 @@ section img:hover {
   </div>
 </div>
 
-<section id="pricing" style="padding:80px 0">
-  <div class="container">
-    <div class="text-center"><span class="hx-pill"><i></i>Бета-версія</span></div>
-    <h2 class="text-center reveal" style="margin-top:4px">Поки триває бета — <span class="hx-grad">безкоштовно</span></h2>
-    <p class="text-center muted" style="max-width:640px;margin:10px auto 0">Безкоштовний демо-доступ на 1 місяць. Тарифи з оплатою з'являться після завершення бета-тестування.</p>
+<section id="pricing" class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Поки триває бета — безкоштовно</h2>
+      <p>Безкоштовний демо-доступ на 1 місяць. Тарифи з оплатою з'являться після завершення бета-тестування.</p>
+    </div>
     <div class="pricing-grid">
       <div class="card reveal reveal-delay-1">
         <strong style="color:var(--c-muted)">FREE</strong>
@@ -456,9 +385,9 @@ section img:hover {
         <p class="muted">Демо-доступ на 1 місяць<br>Базовий аналіз</p>
         <a href="/register.html" class="btn btn-ghost btn-block mt-4">Почати</a>
       </div>
-      <div class="card" style="border:2px solid var(--c-brand); transform:scale(1.04)">
+      <div class="card pro">
         <strong style="color:var(--c-brand)">PRO</strong>
-        <div style="font-size:36px; font-weight:700; margin:8px 0">0 ₴ <span style="font-size:13px; color:var(--c-muted); font-weight:500">· бета-версія</span></div>
+        <div style="font-size:36px; font-weight:700; margin:8px 0">0 ₴ <span style="font-size:13px; color:var(--c-muted); font-weight:500">бета-версія</span></div>
         <p class="muted">Демо-доступ на 1 місяць<br>Повна аналітика + експорт</p>
         <a href="/register.html" class="btn btn-primary btn-block mt-4">Спробувати</a>
       </div>
@@ -468,7 +397,7 @@ section img:hover {
         <p class="muted">Безлімітно + API<br>Командний доступ</p>
         <a href="#" onclick="openQuestionModal();return false" class="btn btn-accent btn-block mt-4">Залишити заявку</a>
       </div>
-      <div class="card" style="border:1px dashed var(--c-brand-2); background:var(--c-soft)">
+      <div class="card">
         <strong style="color:var(--c-brand-2)">КОНСУЛЬТАЦІЯ</strong>
         <div style="font-size:36px; font-weight:700; margin:8px 0">2000 ₴ <span style="font-size:13px; color:var(--c-muted); font-weight:500">/ година</span></div>
         <p class="muted">Особиста консультація:<br>розбір кандидата, кейс, найм</p>
@@ -478,35 +407,33 @@ section img:hover {
   </div>
 </section>
 
-<section id="faq" style="padding:80px 0; background:var(--c-soft)">
-  <div class="container" style="max-width:780px">
-    <h2 class="text-center reveal">Часті запитання</h2>
-    <div class="mt-6">
-      <details class="card mt-2 reveal"><summary style="cursor:pointer; font-weight:600">Скільки часу займає тест?</summary><p class="muted mt-2">15-20 хвилин адаптивного опитування.</p></details>
-      <details class="card mt-2 reveal"><summary style="cursor:pointer; font-weight:600">Чи кандидат бачить мої результати?</summary><p class="muted mt-2">Ні. Результат бачите тільки ви у своєму кабінеті.</p></details>
-      <details class="card mt-2 reveal"><summary style="cursor:pointer; font-weight:600">Скільки коштує?</summary><p class="muted mt-2">Поки триває бета-версія, доступ безкоштовний: демо на 1 місяць. Для Enterprise — умови за домовленістю.</p></details>
-      <details class="card mt-2 reveal"><summary style="cursor:pointer; font-weight:600">Чи зберігаєте ви персональні дані?</summary><p class="muted mt-2">Так, у захищеній БД. Кожен користувач бачить лише свої дані (Row Level Security на рівні Postgres).</p></details>
-      <details class="card mt-2 reveal"><summary style="cursor:pointer; font-weight:600">На якій методології ґрунтується AI-аналіз?</summary><p class="muted mt-2">Внутрішня методологія AI-HRconnect — поєднання класичних HR-практик і AI-моделей для оцінки продуктивності, особистості і здатності виконувати завдання.</p></details>
+<section id="faq" class="sec">
+  <div class="wrap faq">
+    <div class="sec-head reveal"><h2>Часті запитання</h2><p>Не знайшли відповідь? <a href="javascript:openQuestionModal()">Задайте своє питання</a>, відповідаємо протягом 24 годин у робочі дні.</p></div>
+    <div>
+      <details class="card reveal"><summary>Скільки часу займає тест?</summary><p class="muted mt-2">15-20 хвилин адаптивного опитування.</p></details>
+      <details class="card reveal"><summary>Чи кандидат бачить мої результати?</summary><p class="muted mt-2">Ні. Результат бачите тільки ви у своєму кабінеті.</p></details>
+      <details class="card reveal"><summary>Скільки коштує?</summary><p class="muted mt-2">Поки триває бета-версія, доступ безкоштовний: демо на 1 місяць. Для Enterprise — умови за домовленістю.</p></details>
+      <details class="card reveal"><summary>Чи зберігаєте ви персональні дані?</summary><p class="muted mt-2">Так, у захищеній БД. Кожен користувач бачить лише свої дані (Row Level Security на рівні Postgres).</p></details>
+      <details class="card reveal"><summary>На якій методології ґрунтується AI-аналіз?</summary><p class="muted mt-2">Внутрішня методологія AI-HRconnect — поєднання класичних HR-практик і AI-моделей для оцінки продуктивності, особистості і здатності виконувати завдання.</p></details>
     </div>
   </div>
 </section>
 
-<section style="padding:60px 0; text-align:center; background:var(--c-brand); color:white">
-  <div class="container">
-    <h2 style="color:white">Безкоштовний демо-доступ на місяць</h2>
-    <p style="color:#cfd9e3">Без картки, реєстрація 30 секунд</p>
-    <a href="/register.html" class="btn btn-accent btn-lg mt-4">Створити акаунт →</a>
-  </div>
+<section class="cta-band">
+  <h2>Безкоштовний демо-доступ на місяць</h2>
+  <p>Без картки, реєстрація 30 секунд</p>
+  <a href="/register.html" class="btn btn-lg">Створити акаунт</a>
 </section>
 
-<footer style="background:#0b1220; color:#cfd9e3">
+<footer class="site-foot">
   <div class="container footer-grid">
     <div>
-      <div id="footerLogo" style="display:flex; align-items:center; gap:10px; margin-bottom:14px; color:white; font-weight:700; font-size:18px"></div>
-      <p style="color:#9eb2c5; font-size:14px; line-height:1.6; margin:0 0 18px">AI-платформа тестування кандидатів. Відсіювайте нерезультативних до співбесіди.</p>
-      <div class="contact-row"><span class="icon">✉</span> <a href="mailto:info@hrconnect.com.ua">info@hrconnect.com.ua</a></div>
-      <div class="contact-row"><span class="icon">💬</span> <a href="https://t.me/" target="_blank">Telegram: @hrconnect</a></div>
-      <div class="contact-row"><span class="icon">📅</span> <a href="/register.html" style="color:var(--c-accent)">Записатись на демо</a></div>
+      <div id="footerLogo" style="display:flex; align-items:center; gap:10px; margin-bottom:14px; color:var(--c-ink); font-weight:700; font-size:18px"></div>
+      <p style="color:var(--c-muted); font-size:14px; line-height:1.6; margin:0 0 18px">AI-платформа тестування кандидатів. Відсіювайте нерезультативних до співбесіди.</p>
+      <div class="contact-row"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#card"/></svg> <a href="mailto:info@hrconnect.com.ua">info@hrconnect.com.ua</a></div>
+      <div class="contact-row"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#chat"/></svg> <a href="https://t.me/" target="_blank">Telegram: @hrconnect</a></div>
+      <div class="contact-row"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#people"/></svg> <a href="/register.html" >Записатись на демо</a></div>
     </div>
     <div>
       <h4>Продукт</h4>
@@ -610,7 +537,7 @@ function openTestModal(key) {
   const t = TEST_DETAILS[key];
   if (!t) return;
   const body = document.getElementById('testModalBody');
-  let html = `<h2><span style="background:${t.color}20; color:${t.color}; padding:8px 12px; border-radius:10px; font-size:22px;">${t.icon}</span> ${t.title}</h2>`;
+  let html = `<h2><span style="background:${t.color}20; color:${t.color}; padding:10px; border-radius:14px; display:inline-grid"><svg class="ic"><use href="/assets/img/icons.svg#${key}"/></svg></span> ${t.title}</h2>`;
   html += `<div class="test-modal-meta">${t.meta}</div>`;
   t.sections.forEach(([h4, content]) => {
     html += `<h4>${h4}</h4>${content}`;
@@ -635,7 +562,7 @@ document.addEventListener('keydown', (e) => {
 <div id="questionModal" class="test-modal" onclick="if(event.target===this)closeQuestionModal()">
   <div class="test-modal-inner" style="max-width:520px">
     <button class="test-modal-close" onclick="closeQuestionModal()">×</button>
-    <h2 style="font-size:22px; margin:0 0 6px">💬 Задайте нам питання</h2>
+    <h2 style="font-size:22px; margin:0 0 6px">Задайте нам питання</h2>
     <p style="color:var(--c-muted); font-size:14px; margin:0 0 22px">Відповідаємо протягом 24 годин у робочі дні</p>
     <form id="questionForm" onsubmit="submitQuestion(event)">
       <div class="form-group">
@@ -659,7 +586,7 @@ document.addEventListener('keydown', (e) => {
         <textarea class="form-input" id="qText" rows="4" required placeholder="Опишіть, що вас цікавить — тарифи, методики, інтеграція, кастомізація..."></textarea>
       </div>
       <div id="qStatus" style="font-size:13px; margin-bottom:12px; min-height:18px"></div>
-      <button type="submit" class="btn btn-primary btn-block btn-lg" id="qSubmit">Надіслати →</button>
+      <button type="submit" class="btn btn-primary btn-block btn-lg" id="qSubmit">Надіслати</button>
     </form>
   </div>
 </div>
@@ -807,5 +734,6 @@ document.addEventListener('keydown', (e) => {
   }, { passive: true });
 })();
 </script>
+<script src="/assets/js/motion.js"></script>
 </body>
 </html>

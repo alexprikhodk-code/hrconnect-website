@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<script>try{var t=localStorage.getItem("hrc_theme");if(t==="dark"||t==="aurora"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>(function(){var t;try{t=localStorage.getItem("hrc_theme")}catch(e){}document.documentElement.setAttribute("data-theme",/^(dark|light|aurora|pearl)$/.test(t)?t:"dark")})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Кандидати — AI-HRconnect</title>
 <link rel="stylesheet" href="/assets/css/main.css">
@@ -19,20 +19,21 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hrconnect-website.vercel.app/og-image.png">
+<link rel="stylesheet" href="/assets/css/glass.css">
 </head>
 <body>
 <div class="app-shell">
   <aside class="app-side">
     <div class="logo" id="sideLogo"></div>
-    <a href="/" class="nav-item">🏠 На головну сторінку сайта</a>
+    <a href="/" class="nav-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#home"/></svg>На головну сторінку сайта</a>
     <div class="nav-section">Робота з кандидатами</div>
-    <a href="/app/" class="nav-item">📊 Дашборд</a>
-    <a href="/app/candidates.html" class="nav-item active">👥 Кандидати</a>
-    <a href="/app/upload.html" class="nav-item">🤖 AI аналіз резюме</a>
+    <a href="/app/" class="nav-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#dash"/></svg>Дашборд</a>
+    <a href="/app/candidates.html" class="nav-item active"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#people"/></svg>Кандидати</a>
+    <a href="/app/upload.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#resume"/></svg>AI аналіз резюме</a>
     <div class="nav-section">Налаштування</div>
-    <a href="/app/settings.html" class="nav-item">⚙ Профіль</a>
-    <a href="/app/subscription.html" class="nav-item">💳 Підписка</a>
-    <a href="#" onclick="signOut(); return false;" class="nav-item">↩ Вийти</a>
+    <a href="/app/settings.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#user"/></svg>Профіль</a>
+    <a href="/app/subscription.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#card"/></svg>Підписка</a>
+    <a href="#" onclick="signOut(); return false;" class="nav-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#exit"/></svg>Вийти</a>
   </aside>
 
   <main class="app-main">
@@ -109,9 +110,9 @@ function renderPicker() {
   if (!wrap) return;
   wrap.innerHTML = PICKER_TESTS.map((t, i) => {
     const on = pickerState[t.id] !== false;
-    return `<div data-id="${t.id}" class="pick-row" style="display:flex; align-items:center; gap:10px; padding:8px 12px; border:1px solid ${on ? '#0891b2' : '#e4e8ee'}; background:${on ? '#eff6fb' : 'white'}; border-radius:8px; cursor:pointer; font-size:14px; user-select:none; transition:all .15s">
+    return `<div data-id="${t.id}" class="pick-row" style="display:flex; align-items:center; gap:10px; padding:8px 12px; border:1px solid ${on ? '#0891b2' : 'var(--c-line)'}; background:${on ? 'rgba(var(--c-acc-rgb),.09)' : 'var(--c-card)'}; border-radius:8px; cursor:pointer; font-size:14px; user-select:none; transition:all .15s">
       <span style="color:${on ? '#0891b2' : '#94a3b8'}; font-weight:700; min-width:24px">${i + 1})</span>
-      <span style="display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:4px; border:2px solid ${on ? '#16a34a' : '#cbd5e1'}; background:${on ? '#16a34a' : 'white'}; color:white; font-size:13px; font-weight:900; flex-shrink:0">${on ? '✓' : ''}</span>
+      <span style="display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:4px; border:2px solid ${on ? '#16a34a' : '#cbd5e1'}; background:${on ? '#16a34a' : 'var(--c-card)'}; color:white; font-size:13px; font-weight:900; flex-shrink:0">${on ? '✓' : ''}</span>
       <span style="font-size:18px; line-height:1">${t.ic}</span>
       <span style="color:var(--c-ink)">${t.name}</span>
     </div>`;
@@ -165,7 +166,7 @@ document.getElementById('inviteForm').onsubmit = async (e) => {
   document.getElementById('inviteForm').style.display = 'none';
   document.getElementById('inviteResult').style.display = 'block';
   document.getElementById('inviteResult').innerHTML =
-    '<div style="background:#dff2dc; padding:14px; border-radius:8px; color:#2e7d32; margin-bottom:14px"><strong>✓ Створено!</strong></div>' +
+    '<div style="background:var(--ok-bg); padding:14px; border-radius:8px; color:var(--ok-ink); margin-bottom:14px"><strong>✓ Створено!</strong></div>' +
     '<p>Посилання для кандидата:</p>' +
     '<input type="text" readonly value="' + url + '" class="form-input" onclick="this.select()">' +
     '<button class="btn btn-primary mt-4" onclick="navigator.clipboard.writeText(\'' + url + '\'); this.textContent=\'✓ Скопійовано\'">📋 Скопіювати посилання</button>' +
@@ -197,8 +198,8 @@ async function refresh() {
       const completed = ALL_TESTS.filter(t => t.done).length;
       const total = 6;
       const pct = Math.round(completed / total * 100);
-      const statusColor = completed === total ? '#166534' : (completed === 0 ? 'var(--c-muted)' : '#b45309');
-      const statusBg = completed === total ? '#dcfce7' : (completed === 0 ? '#f1f5f9' : '#fef3c7');
+      const statusColor = completed === total ? 'var(--ok-ink)' : (completed === 0 ? 'var(--c-muted)' : 'var(--warn-ink)');
+      const statusBg = completed === total ? 'var(--ok-bg)' : (completed === 0 ? 'rgba(var(--c-acc-rgb),.09)' : 'var(--warn-bg)');
       const iconsHTML = ALL_TESTS.map(t => {
         const bg = t.done ? 'background:linear-gradient(135deg, #86efac 0%, #22c55e 100%); box-shadow:0 1px 3px rgba(34,197,94,.3); color:white' : 'background:var(--c-soft); opacity:0.5';
         const titleAttr = esc(t.name) + (t.done ? ' — пройдено' : ' — не пройдено');
@@ -206,7 +207,7 @@ async function refresh() {
       }).join(' ');
       let progressHTML;
       if (isAi) {
-        progressHTML = '<div><span style="background:#f3e8ff; color:#6b21a8; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:600">🤖 AI-аналіз резюме · 0/6</span><div style="margin-top:5px; display:flex; gap:4px">' + iconsHTML + '</div><div style="font-size:10.5px; color:#6b21a8; margin-top:4px; font-weight:600">Рекомендовано призначити тести</div></div>';
+        progressHTML = '<div><span style="background:var(--ai-bg); color:var(--ai-ink); padding:3px 10px; border-radius:999px; font-size:12px; font-weight:600">🤖 AI-аналіз резюме · 0/6</span><div style="margin-top:5px; display:flex; gap:4px">' + iconsHTML + '</div><div style="font-size:10.5px; color:var(--ai-ink); margin-top:4px; font-weight:600">Рекомендовано призначити тести</div></div>';
       } else {
         progressHTML = '<div><span style="background:' + statusBg + '; color:' + statusColor + '; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:600">' + completed + '/' + total + ' · ' + pct + '%</span><div style="margin-top:5px; display:flex; gap:4px">' + iconsHTML + '</div></div>';
       }
@@ -242,4 +243,5 @@ function esc(s){return (s==null?'':String(s)).replace(/[&<>"']/g, c=>({'&':'&amp
   })();
 </script>
 <script src="/assets/js/ux.js"></script>
+<script src="/assets/js/motion.js"></script>
 </body></html>
