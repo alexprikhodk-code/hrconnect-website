@@ -71,6 +71,7 @@ document.getElementById('logoSlot').innerHTML = brandLogoSvg(56);
 function doGoogleLogin() {
   signInWithGoogle('/app/');
 }
+mountGoogleButton(document.getElementById('googleBtn'), () => '/app/', 'signup_with');
 document.getElementById('registerForm').onsubmit = async (e) => {
   e.preventDefault();
   const err = document.getElementById('err'); err.textContent = '';

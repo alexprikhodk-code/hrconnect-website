@@ -37,6 +37,51 @@ async function signInWithGoogle(redirectAfter = '/app/') {
   return data;
 }
 
+// Офіційна кнопка Google прямо на нашому сайті: вікно входу показує адресу сайту, а не *.supabase.co.
+// Якщо скрипт Google не завантажився, лишається стара кнопка (signInWithGoogle).
+async function mountGoogleButton(fallbackBtn, getNext, text = 'signin_with') {
+  const clientId = window.HRC_CONFIG && window.HRC_CONFIG.GOOGLE_CLIENT_ID;
+  if (!fallbackBtn || !clientId || !window.crypto || !window.crypto.subtle) return;
+  try {
+    await new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://accounts.google.com/gsi/client';
+      s.async = true; s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
+    });
+    const hex = buf => Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+    const nonce = hex(crypto.getRandomValues(new Uint8Array(32)));
+    const hashedNonce = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(nonce)));
+    google.accounts.id.initialize({
+      client_id: clientId,
+      nonce: hashedNonce,
+      callback: async ({ credential }) => {
+        const { error } = await window.sb.auth.signInWithIdToken({ provider: 'google', token: credential, nonce });
+        if (error) {
+          console.error('Google sign-in error:', error);
+          alert('Помилка входу через Google: ' + error.message);
+          return;
+        }
+        // callback.html створює профіль за потреби й переводить у кабінет
+        window.location.href = '/auth/callback.html?next=' + encodeURIComponent(getNext());
+      }
+    });
+    const box = document.createElement('div');
+    box.id = 'googleGsiBtn';
+    box.style.cssText = 'display:flex;justify-content:center;min-height:44px;color-scheme:light';
+    fallbackBtn.parentNode.insertBefore(box, fallbackBtn);
+    const width = Math.min(400, Math.round(box.getBoundingClientRect().width) || 320);
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    google.accounts.id.renderButton(box, {
+      type: 'standard', theme: dark ? 'filled_black' : 'outline', size: 'large',
+      shape: 'pill', text, locale: 'uk', width
+    });
+    fallbackBtn.style.display = 'none';
+  } catch (e) {
+    console.warn('Google Identity Services недоступний, лишаємо стару кнопку', e);
+  }
+}
+
 async function getMyProfile() {
   const user = await currentUser();
   if (!user) return null;
