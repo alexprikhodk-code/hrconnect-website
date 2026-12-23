@@ -22,8 +22,10 @@ async function signOut() {
 
 // === Google OAuth ===
 async function signInWithGoogle(redirectAfter = '/app/') {
-  // Тест нового входу: /login.html?test=1. Увімкнути всім лише після успішної перевірки.
-  if (new URLSearchParams(window.location.search).get('test') === '1') return signInWithGoogleDirect(redirectAfter);
+  // На бойовому сайті — прямий вхід. Старий шлях через Supabase лишається для localhost/preview
+  // (їхніх адрес немає в Google Cloud) і як запасний: /login.html?classic=1
+  const classic = new URLSearchParams(window.location.search).get('classic') === '1';
+  if (window.location.hostname === 'hrconnect-website.vercel.app' && !classic) return signInWithGoogleDirect(redirectAfter);
   const { data, error } = await window.sb.auth.signInWithOAuth({
     provider: 'google',
     options: {
