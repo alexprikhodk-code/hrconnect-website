@@ -24,8 +24,13 @@ async function signOut() {
 async function signInWithGoogle(redirectAfter = '/app/') {
   // На бойовому сайті — прямий вхід. Старий шлях через Supabase лишається для localhost/preview
   // (їхніх адрес немає в Google Cloud) і як запасний: /login.html?classic=1
-  const classic = new URLSearchParams(window.location.search).get('classic') === '1';
-  if (window.location.hostname === 'hrconnect-website.vercel.app' && !classic) return signInWithGoogleDirect(redirectAfter);
+  const params = new URLSearchParams(window.location.search);
+  const classic = params.get('classic') === '1';
+  const host = window.location.hostname;
+  // Новий домен: поки лише пробний вхід /login.html?direct=1, для всіх — після перевірки справжнім входом
+  const direct = host === 'hrconnect-website.vercel.app' ||
+    (host === 'hrconnect.proai.com.ua' && params.get('direct') === '1');
+  if (direct && !classic) return signInWithGoogleDirect(redirectAfter);
   const { data, error } = await window.sb.auth.signInWithOAuth({
     provider: 'google',
     options: {

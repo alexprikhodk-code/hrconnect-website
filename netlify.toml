@@ -1,0 +1,15 @@
+# Netlify публікує лише сайт: supabase/, *.bat, README тощо не потрапляють у відкритий доступ
+[build]
+  command = "rm -rf dist && mkdir dist && cp -r app assets auth test *.html *.png favicon.ico manifest.json robots.txt sitemap.xml dist/"
+  publish = "dist"
+
+# Адреси лишаються як є (/login.html, /auth/callback.html): на них зав'язаний вхід через Google
+[build.processing.html]
+  pretty_urls = false
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"

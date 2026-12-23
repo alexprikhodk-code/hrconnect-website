@@ -26,7 +26,7 @@ serve(async (req: Request) => {
     }
 
     const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
-    const ADMIN_EMAIL = Deno.env.get("ADMIN_EMAIL") || "info@hrconnect.com.ua";
+    const ADMIN_EMAIL = Deno.env.get("ADMIN_EMAIL") || "info@proai.com.ua";
     const FROM_EMAIL = Deno.env.get("FROM_EMAIL") || "AI-HRconnect <onboarding@resend.dev>";
 
     if (!RESEND_API_KEY) {
