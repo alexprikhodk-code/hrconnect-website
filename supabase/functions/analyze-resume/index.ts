@@ -1,5 +1,8 @@
 // AI-HRconnect — Edge Function: AI-аналіз резюме через Anthropic Claude
 // Set secrets: ANTHROPIC_API_KEY
+// Необов'язкові: AI_DAILY_LIMIT (на користувача, типово 20), AI_DAILY_LIMIT_TOTAL (на весь сервіс, типово 100)
+// Спершу виконати migrations/2026_12_23_ai_usage_limit.sql
+// "Verify JWT" вимкнено, тому вхід перевіряється тут, у коді. Не прибирати.
 // Deploy: Supabase Dashboard → Edge Functions → New function "analyze-resume"
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
@@ -70,11 +73,38 @@ const SYSTEM_PROMPT = `Ти — HR-аналітик платформи AI-HRconn
   "missing_data": ["чого бракує в резюме, щоб дати точнішу оцінку"]
 }`;
 
+// Сторінка upload.html показує поле error, тому відмови теж ідуть зі статусом 200
+function refuse(code: string, error: string) {
+  return new Response(JSON.stringify({ error, code }), {
+    status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" }
+  });
+}
+
+function limitFromEnv(name: string, fallback: number) {
+  const n = parseInt(Deno.env.get(name) || "", 10);
+  return n >= 0 ? n : fallback;
+}
+
 serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
   try {
-    const { resume_text, position_context, candidate_name_hint } = await req.json();
+    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
+      auth: { persistSession: false, autoRefreshToken: false }
+    });
+
+    // Лише для користувачів, що увійшли. Публічний anon-ключ сюди не проходить.
+    const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+    const { data: auth } = token ? await admin.auth.getUser(token) : { data: null };
+    const user = auth?.user;
+    if (!user || user.is_anonymous) {
+      return refuse("auth_required", "Щоб аналізувати резюме, увійдіть у кабінет. Якщо ви вже входили, вийдіть і увійдіть знову.");
+    }
+
+    const body = await req.json();
+    const resume_text = typeof body.resume_text === "string" ? body.resume_text : "";
+    const position_context = String(body.position_context || "").slice(0, 300);
+    const candidate_name_hint = String(body.candidate_name_hint || "").slice(0, 200);
     if (!resume_text || resume_text.trim().length < 100) {
       return new Response(JSON.stringify({ error: "resume_text занадто короткий (мінімум 100 символів)" }), {
         status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" }
@@ -86,6 +116,23 @@ serve(async (req: Request) => {
       return new Response(JSON.stringify({ error: "ANTHROPIC_API_KEY не сконфігуровано в Edge Function secrets" }), {
         status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" }
       });
+    }
+
+    const userLimit = limitFromEnv("AI_DAILY_LIMIT", 20);
+    const { data: claim, error: claimError } = await admin.rpc("claim_ai_analysis", {
+      p_user: user.id,
+      p_user_limit: userLimit,
+      p_total_limit: limitFromEnv("AI_DAILY_LIMIT_TOTAL", 100),
+    });
+    if (claimError || !claim) {
+      console.error("claim_ai_analysis failed:", claimError);
+      return refuse("limit_check_failed", "Не вдалося перевірити ліміт аналізів. Спробуйте ще раз за кілька хвилин.");
+    }
+    if (!claim.allowed) {
+      console.warn("AI limit reached:", claim.reason, user.id);
+      return claim.reason === "user_limit"
+        ? refuse("user_limit", `Ви використали всі AI-аналізи резюме за добу (${userLimit}). Спробуйте пізніше.`)
+        : refuse("total_limit", "Сервіс досяг добового ліміту AI-аналізів. Спробуйте пізніше.");
     }
 
     const MODEL_OVERRIDE = Deno.env.get("ANTHROPIC_MODEL");
@@ -179,6 +226,8 @@ ${resume_text.slice(0, 25000)}
 
     if (!aiResp.ok) {
       console.error("All models failed. Last error:", aiResp.status, lastErrText.slice(0, 500));
+      // Аналіз не відбувся, тож повертаємо користувачу спробу
+      await admin.from("ai_usage").delete().eq("id", claim.claim_id);
       let errParsed: any = null;
       try { errParsed = JSON.parse(lastErrText); } catch(e) {}
       const errMsg = errParsed?.error?.message || lastErrText.slice(0, 400);
