@@ -62,8 +62,6 @@ function doGoogleLogin() {
   const next = params.get('next') || '/app/';
   signInWithGoogle(next);
 }
-mountGoogleButton(document.getElementById('googleBtn'),
-  () => new URLSearchParams(window.location.search).get('next') || '/app/');
 document.getElementById('loginForm').onsubmit = async (e) => {
   e.preventDefault();
   const err = document.getElementById('err'); err.textContent = '';

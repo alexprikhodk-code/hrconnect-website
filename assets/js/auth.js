@@ -22,6 +22,8 @@ async function signOut() {
 
 // === Google OAuth ===
 async function signInWithGoogle(redirectAfter = '/app/') {
+  // Тест нового входу: /login.html?test=1. Увімкнути всім лише після успішної перевірки.
+  if (new URLSearchParams(window.location.search).get('test') === '1') return signInWithGoogleDirect(redirectAfter);
   const { data, error } = await window.sb.auth.signInWithOAuth({
     provider: 'google',
     options: {
@@ -37,64 +39,23 @@ async function signInWithGoogle(redirectAfter = '/app/') {
   return data;
 }
 
-// ТЕСТОВИЙ РЕЖИМ (?gsi=1): офіційна кнопка Google прямо на сайті (без *.supabase.co у вікні входу).
-// Без ?gsi=1 працює звичайна кнопка (signInWithGoogle). Увімкнути всім лише після успішної перевірки входу.
-async function mountGoogleButton(fallbackBtn, getNext, text = 'signin_with') {
-  const clientId = window.HRC_CONFIG && window.HRC_CONFIG.GOOGLE_CLIENT_ID;
-  if (!fallbackBtn || !clientId || !window.crypto || !window.crypto.subtle) return;
-  if (new URLSearchParams(window.location.search).get('gsi') !== '1') return;
-  // Рядок стану під кнопкою, щоб було видно, на якому кроці зупинився вхід
-  const status = document.createElement('p');
-  status.style.cssText = 'font-size:12px;line-height:1.5;word-break:break-word;margin:8px 0 0;color:var(--c-muted)';
-  fallbackBtn.parentNode.insertBefore(status, fallbackBtn.nextSibling);
-  const say = m => { status.appendChild(document.createTextNode(m)); status.appendChild(document.createElement('br')); };
-  ['warn', 'error'].forEach(level => {
-    const original = console[level].bind(console);
-    console[level] = (...args) => { original(...args); say(args.map(String).join(' ')); };
+// Прямий вхід: Google повертає на наш сайт, тому у вікні входу видно його адресу, а не *.supabase.co.
+// Потрібен redirect URI <сайт>/auth/callback.html у Google Cloud → Clients.
+async function signInWithGoogleDirect(redirectAfter = '/app/') {
+  const hex = buf => Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+  const random = () => hex(crypto.getRandomValues(new Uint8Array(32)));
+  const nonce = random(), state = random();
+  const hashedNonce = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(nonce)));
+  sessionStorage.setItem('hrc_google_login', JSON.stringify({ nonce, state, next: redirectAfter }));
+  window.location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({
+    client_id: window.HRC_CONFIG.GOOGLE_CLIENT_ID,
+    redirect_uri: window.location.origin + '/auth/callback.html',
+    response_type: 'id_token',
+    scope: 'openid email profile',
+    nonce: hashedNonce,
+    state,
+    prompt: 'select_account'
   });
-  try {
-    await new Promise((resolve, reject) => {
-      const s = document.createElement('script');
-      s.src = 'https://accounts.google.com/gsi/client';
-      s.async = true; s.onload = resolve; s.onerror = reject;
-      document.head.appendChild(s);
-    });
-    const hex = buf => Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
-    const nonce = hex(crypto.getRandomValues(new Uint8Array(32)));
-    const hashedNonce = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(nonce)));
-    google.accounts.id.initialize({
-      client_id: clientId,
-      nonce: hashedNonce,
-      use_fedcm_for_button: true,
-      callback: async ({ credential }) => {
-        say('2. Google відповів, входимо…');
-        const { error } = await window.sb.auth.signInWithIdToken({ provider: 'google', token: credential, nonce });
-        if (error) {
-          say('Помилка входу: ' + error.message);
-          console.error('Google sign-in error:', error);
-          alert('Помилка входу через Google: ' + error.message);
-          return;
-        }
-        // callback.html створює профіль за потреби й переводить у кабінет
-        window.location.href = '/auth/callback.html?next=' + encodeURIComponent(getNext());
-      }
-    });
-    const box = document.createElement('div');
-    box.id = 'googleGsiBtn';
-    box.style.cssText = 'display:flex;justify-content:center;min-height:44px;color-scheme:light';
-    fallbackBtn.parentNode.insertBefore(box, fallbackBtn);
-    const width = Math.min(400, Math.round(box.getBoundingClientRect().width) || 320);
-    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    google.accounts.id.renderButton(box, {
-      type: 'standard', theme: dark ? 'filled_black' : 'outline', size: 'large',
-      shape: 'pill', text, locale: 'uk', width,
-      click_listener: () => say('1. Натискання є, чекаємо відповідь Google…')
-    });
-    fallbackBtn.style.display = 'none';
-    say('Тестовий режим: кнопка готова.');
-  } catch (e) {
-    console.warn('Google Identity Services недоступний, лишаємо стару кнопку', e);
-  }
 }
 
 async function getMyProfile() {
