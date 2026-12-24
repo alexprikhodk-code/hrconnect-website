@@ -87,7 +87,7 @@ python -m http.server 8000
 
 ### Крок 7. (Опціонально) Custom domain
 
-У Vercel → Settings → Domains: додайте `hrconnect.com.ua` (якщо купили). Зміна A/CNAME-записів у вашого реєстратора.
+Сайт на Netlify (проєкт `proai-hrconnect`), домен `hrconnect.proai.com.ua`: CNAME `hrconnect` → `proai-hrconnect.netlify.app`. Vercel лише перенаправляє стару адресу.
 
 ---
 

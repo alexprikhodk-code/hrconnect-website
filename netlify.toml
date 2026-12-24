@@ -13,3 +13,10 @@
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Технічна адреса Netlify → основний домен
+[[redirects]]
+  from = "https://proai-hrconnect.netlify.app/*"
+  to = "https://hrconnect.proai.com.ua/:splat"
+  status = 301
+  force = true

@@ -27,9 +27,7 @@ async function signInWithGoogle(redirectAfter = '/app/') {
   const params = new URLSearchParams(window.location.search);
   const classic = params.get('classic') === '1';
   const host = window.location.hostname;
-  // Новий домен: поки лише пробний вхід /login.html?direct=1, для всіх — після перевірки справжнім входом
-  const direct = host === 'hrconnect-website.vercel.app' ||
-    (host === 'hrconnect.proai.com.ua' && params.get('direct') === '1');
+  const direct = host === 'hrconnect.proai.com.ua' || host === 'hrconnect-website.vercel.app';
   if (direct && !classic) return signInWithGoogleDirect(redirectAfter);
   const { data, error } = await window.sb.auth.signInWithOAuth({
     provider: 'google',

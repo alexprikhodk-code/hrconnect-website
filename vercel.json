@@ -19,5 +19,18 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path((?!google4a62f90358d01ba5\\.html).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "hrconnect-website.vercel.app"
+        }
+      ],
+      "destination": "https://hrconnect.proai.com.ua/:path",
+      "permanent": false
+    }
   ]
 }
