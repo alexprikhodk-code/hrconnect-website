@@ -81,11 +81,10 @@ async function getMySubscription() {
 function brandLogoSvg(size = 36) {
   const id = "hrg" + Math.random().toString(36).slice(2, 7);
   return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-    <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs>
-    <rect width="64" height="64" rx="18" fill="url(#${id})"/>
-    <text x="32" y="30" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="22" fill="white" text-anchor="middle" letter-spacing="-1">HR</text>
-    <circle cx="32" cy="42" r="3.2" fill="white" opacity=".9"/>
-    <text x="32" y="56" font-family="Manrope, Arial, sans-serif" font-weight="700" font-size="8.5" fill="#ecfeff" text-anchor="middle" letter-spacing="2">CONNECT</text>
+    <defs><linearGradient id="${id}p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12203A"/><stop offset="1" stop-color="#070B16"/></linearGradient><linearGradient id="${id}n" gradientUnits="userSpaceOnUse" x1="8" y1="12" x2="56" y2="54"><stop offset="0" stop-color="#22D3EE"/><stop offset=".5" stop-color="#38BDF8"/><stop offset="1" stop-color="#9B82FF"/></linearGradient></defs>
+    <rect width="64" height="64" rx="16" fill="url(#${id}p)"/>
+    <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v24M27 20v24M12 32h15M37 44V20h8a6.7 6.7 0 0 1 0 13.4h-8M45 33.4L52 44"/></g>
+    <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" fill="none" stroke="url(#${id}n)" stroke-width="5"/>
   </svg>`;
 }
 

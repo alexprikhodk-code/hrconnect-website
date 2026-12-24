@@ -178,11 +178,11 @@ body { background: var(--c-soft); }
 }
 
 </style>
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.json?v=2">
 <meta name="theme-color" content="#0891b2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI-HRconnect">
@@ -309,20 +309,12 @@ async function render(c) {
   const date = new Date().toLocaleDateString('uk-UA');
   const completedDate = c.test_completed_at ? new Date(c.test_completed_at).toLocaleDateString('uk-UA') : '—';
 
-  // Brand SVG logo
-  const logoSvg = `<svg width="32" height="32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-    <rect width="64" height="64" rx="14" fill="#0891b2"/>
-    <text x="32" y="29" font-family="Arial, sans-serif" font-weight="800" font-size="22" fill="white" text-anchor="middle" letter-spacing="-1">HR</text>
-    <circle cx="32" cy="42" r="3" fill="#6366f1"/>
-    <text x="32" y="56" font-family="Arial, sans-serif" font-weight="500" font-size="9" fill="#a5f3fc" text-anchor="middle" letter-spacing="2">CONNECT</text>
-  </svg>`;
-
-  // Logo SVG for white background (used in cover)
-  const logoSvgWhite = `<svg width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-    <rect width="64" height="64" rx="14" fill="white"/>
-    <text x="32" y="32" font-family="Arial, sans-serif" font-weight="800" font-size="22" fill="#0891b2" text-anchor="middle" letter-spacing="-1">HR</text>
-    <circle cx="32" cy="45" r="3" fill="#6366f1"/>
-    <text x="32" y="58" font-family="Arial, sans-serif" font-weight="500" font-size="9" fill="#475569" text-anchor="middle" letter-spacing="2">CONNECT</text>
+  // Логотип на обкладинці (той самий знак, що й brandLogoSvg в auth.js)
+  const logoSvg = `<svg width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="rlp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12203A"/><stop offset="1" stop-color="#070B16"/></linearGradient><linearGradient id="rln" gradientUnits="userSpaceOnUse" x1="8" y1="12" x2="56" y2="54"><stop offset="0" stop-color="#22D3EE"/><stop offset=".5" stop-color="#38BDF8"/><stop offset="1" stop-color="#9B82FF"/></linearGradient></defs>
+    <rect width="64" height="64" rx="16" fill="url(#rlp)"/>
+    <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v24M27 20v24M12 32h15M37 44V20h8a6.7 6.7 0 0 1 0 13.4h-8M45 33.4L52 44"/></g>
+    <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" fill="none" stroke="url(#rln)" stroke-width="5"/>
   </svg>`;
 
   // Fetch HR's company name for "Prepared for"
@@ -343,7 +335,7 @@ async function render(c) {
   let html = `
     <div class="r-cover">
       <div class="r-cover-brand">
-        ${logoSvgWhite}
+        ${logoSvg}
         <span class="brand-name">AI-HRconnect</span>
         <div class="brand-meta">Звіт сформовано<br><strong style="color:white">${date}</strong></div>
       </div>
